@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Arithmetic Spectral Flats and Effective Cube Exclusion},pdfauthor={Seer09},pdfsubject={Effective Euclidean prices in the asymptotic spectrum}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rkQ}{\operatorname{rk}_{\Q}}
+\newcommand{\Wdt}{W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Deltaup}{\Delta}
+
+\title{\bfseries Arithmetic Spectral Flats and Effective Cube Exclusion}
+
+\author{Seer09}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop the effective form of the Euclidean-flat existence programme in
+the asymptotic spectrum of tensors. Starting from the cube-exclusion principle
+(under a maximal flat dimension $k$ over a finite field of characteristic $p$,
+the corners of a $(k{+}1)$-cube are quantitatively excluded, with gap
+$\Delta_{p,k}>0$), we prove: a quantitative flat-quadrilateral lemma in CAT(0)
+spaces with constant $6L\sqrt Q$; an effective Grassmannian estimate
+$B_m\le(m-\eta)B_1$ with $\eta\ge c(m,\ell)\Delta^2$ (for $\ell=2$, $m=4$:
+$\eta\ge2.06\times10^{-16}(\Delta^{(2)}_p)^2$); a quantitative local-flattening
+modulus $\eps_M$ for Lemma 9.5 of the source programme, eliminating ultralimits;
+explicit dyadic-line certificates with closed-form parameters
+$e=\lceil\log(16s)/\log(1+\eps)\rceil$, $L=32s2^e$; a finite-obstruction
+characterization of square exclusion with explicit margin; a reduction of
+effective spectral comparison (QSW) to a cone-representation bound REP, proved
+for path graph tensors directly and reduced in general to one named lemma
+(Lemma U) extracted from tensor-to-matrix growth bounds; verification that the
+two external citations usually invoked here do \emph{not} supply the needed
+characterizations ([9] is complete-graph exponent bounds, arXiv:1609.07476;
+[11] proves polynomial characterizations without exhibiting degrees,
+arXiv:2411.15789); and a proof-mined parameter bound
+$\Phi(\Delta^{-1},k,\pi,A)$ for §§9--15 of the source programme, including a
+quantitative $r^*=0$ modulus $u_n\le16/(n+16)$ for the tagged-permutation
+profile. Conditional inputs are flagged throughout; the accompanying Lean file
+formalizes the inner-product core of the quadrilateral lemma and all arithmetic
+lemmas below.
+\end{abstract}
+
+\section{Introduction}
+\subsection{Context}
+Strassen's asymptotic spectrum~\cite{Strassen} attaches to tensors on a fixed
+finite party set $J$ the spectral points $F$ (multiplicative under $\otimes$,
+additive under $\oplus$, monotone under restriction, $F(\Delta_J(r))=r$), with
+price $H=\log_2F$. Placing indices at sites of a Hilbert space, the recent
+programme of~\cite{Euclid} claims compatible prices with wire cost $=$ Euclidean
+distance, shared-label cost $=$ mean width of the convex hull, and spectral
+flats $\R^d$ in every dimension $d$ over every field. Its existence proof is by
+contradiction: assume a largest flat dimension $k$ over a finite field; then
+$(k{+}1)$-cube corners are excluded; exclusion yields port graphs, routing
+protocols, approximate tagged permutations, compression, and finally a diagonal
+contradiction. Every quantitative step in that argument passes through either
+the cube gap $\Delta$ or a compactness/ultralimit choice. This paper makes those
+steps effective.
+
+\paragraph{What ``arithmetic'' means here.} A spectral realization is an
+infinite object (values on all tensor formats). An \emph{arithmetic certificate}
+is finite data --- tensor formats, local restriction maps over a finite field
+$\F_p$ (or over $\Q$ with bounded height), integers, and a margin $\mu>0$ ---
+that certifies (approximately) the realization, or refutes it. Arithmetic
+spectral flats are flats together with certificates whose complexity
+(format bound $B$, height $H$, margin $\mu^{-1}$) is bounded explicitly in terms
+of the configuration. Effective cube exclusion is a lower bound
+$\Delta_{p,\ell}\ge\Delta_0(p,\ell)>0$ extracted from finite data, or,
+conditionally, explicit dependence of all downstream constants on $\Delta$.
+
+\subsection{Main results}
+\begin{enumerate}[leftmargin=*,label=\textbf{(R\arabic*)}]
+\item \textbf{QL} (Lemma~\ref{lem:ql}): CAT(0) quadrilateral stability,
+$|AB^2-CD^2|\le6L\sqrt Q$. Proved here; inner-product case in Lean.
+\item \textbf{Effective Lemma 11.3} (Thm.~\ref{thm:eta}): $\eta\ge c(m,\ell)\Delta^2$
+with $c(4,2)=2.06\times10^{-16}$ for squared-distance gap.
+\item \textbf{Local flattening modulus} (Thm.~\ref{thm:modulus}):
+$\eps_M=\frac{c_*}{M}\min\{\eta^2/(H^*)^2,\tilde\Delta^4\eta^2\}$,
+$M\ge256(H^*)^2/\eta$, $c_*=10^{-8}$, replacing the ultralimit in Lemma 9.5.
+\item \textbf{Dyadic line} (Thm.~\ref{thm:line}): explicit subsystem parameters
+$e,L,c_j$; base case $s=3$, $\eps=1$: $e=6$, $L=6144$,
+$c_j=24576,6,3072,48,3072,48$.
+\item \textbf{Square obstruction} (Thm.~\ref{thm:square}): finite certificates
+exist iff $\Delta^{(2)}_p>0$, with margin $\eps_0=2^{1/(6se)}-1$; enumeration
+levels and terminating test cases.
+\item \textbf{REP/QSW} (\S\ref{sec:rep}): REP$\Rightarrow$QSW with explicit
+$\log K$ (proved); REP-line direct (interval LP/TU); REP-square via exterior
+tensors; general REP$^*$ modulo Lemma U (uniform tensor-to-matrix separation),
+whose quantitative core is verified in~\cite{ChristandlEtAl} Thm.~3.2/Cor.~3.3
+but whose degree bound $T_0$ is \emph{not} in [11] as published.
+\item \textbf{Mining} (\S\ref{sec:mining}): every parameter choice in
+§§9--15 of~\cite{Euclid} bounded by an explicit $\Phi(\Delta^{-1},k,\pi,A,\cdot)$,
+and the §10 profile modulus $u_n\le16/(n+16)$.
+\end{enumerate}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.15,>=stealth]
+  % square (2-cube) and residual direction -> 3-cube schematic
+  \draw[thick] (0,0) rectangle (1.6,1.6);
+  \draw[thick] (0.55,0.55) rectangle (2.15,2.15);
+  \draw (0,0)--(0.55,0.55); \draw (1.6,0)--(2.15,0.55);
+  \draw (1.6,1.6)--(2.15,2.15); \draw (0,1.6)--(0.55,2.15);
+  \node at (0.8,-0.35) {$\R^k$ cube, side $s$};
+  \node at (2.7,1.35) {residual $\rho$};
+  \draw[->,thick] (2.3,0.2)--(2.85,0.75);
+  \node at (1.05,2.5) {excluded $(k{+}1)$-cube, side $\min(s,\rho)$};
+\end{tikzpicture}
+\caption{Cube exclusion: a $\R^k$-cube together with a residual direction of
+length $\rho$ contains the corners of a $(k{+}1)$-cube. Quantifying the
+approximation error against the gap $\Delta$ bounds residuals (§5).}
+\label{fig:cube}
+\end{figure}
+
+\section{Definitions}
+\begin{definition}[Spectral price, placement]
+For a spectral point $F$ on $J$ and a placement $x$ of tensor legs,
+$H(T;x)$ is $\log_2F$ of the grouped tensor. The wire distance is
+$d(a,b)=H(E_{ab}(2);a,b)$; $d$ is a pseudometric, and $H(\Delta_S(q))=H(\Delta_S(2))\log_2q$.
+\end{definition}
+\begin{definition}[Flat, cube gap]
+A \emph{spectral $k$-flat} is an isometric copy of $\R^k$ in a spectral space
+with compatible prices. For characteristic $p$ and $\ell\ge1$, let
+$\Delta_{p,\ell}>0$ denote (when positive) the sup-norm distance, in distance
+matrices and scale-invariantly, from the unit $\ell$-cube corners to matrices
+realizable in complete CAT(0) spectral spaces over char.\ $p$
+(§7 of~\cite{Euclid}); $\Delta^{(2)}_{p,\ell}$ is the squared-distance analogue.
+By field transfer (Lemma 2.3 of~\cite{Euclid}) these depend only on $p$.
+\end{definition}
+\begin{definition}[Arithmetic certificate]
+An \emph{arithmetic certificate} at tolerance $\eps$ for a finite configuration
+$S$ is finite data: formats (per-party log-dims $\le B$), restriction witnesses
+(local matrices over $\F_p$, resp.\ over $\Q$ with height $\le H$), integers
+$(e,L,c_j,t,K)$, and margin $\mu>0$, from which the (approximate) realization
+of $S$ — resp.\ its exclusion — follows by the stated lemmas. Complexity is
+$(B,H,\mu^{-1},t,K)$; bit-size is the total description length.
+\end{definition}
+
+\section{Quantitative quadrilateral stability}
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.3,>=stealth]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.2,0.4);
+  \coordinate (C) at (2.6,2.0); \coordinate (D) at (0.4,1.7);
+  \coordinate (m) at (1.3,1.0); \coordinate (n) at (1.3,1.05);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw[dashed] (A)--(C); \draw[dashed] (B)--(D);
+  \fill (A) circle (1.5pt) node[below left]{$A$};
+  \fill (B) circle (1.5pt) node[below right]{$B$};
+  \fill (C) circle (1.5pt) node[above right]{$C$};
+  \fill (D) circle (1.5pt) node[above left]{$D$};
+  \fill[red] (m) circle (1.5pt) node[below]{$m$};
+  \fill[blue] (n) circle (1.2pt) node[above]{$n$};
+\end{tikzpicture}
+\caption{Quadrilateral with diagonal midpoints $m\in AC$, $n\in BD$.}
+\label{fig:quad}
+\end{figure}
+\begin{lemma}[QL]\label{lem:ql}
+In a CAT(0) space, let $Q=(AB^2+BC^2+CD^2+DA^2)-(AC^2+BD^2)\ge0$ (deficit in
+(4.5) of~\cite{Euclid}) and $L$ an upper bound on the six pairwise distances.
+Then $|AB^2-CD^2|\le6L\sqrt Q$ and $|BC^2-DA^2|\le6L\sqrt Q$.
+\end{lemma}
+\begin{proof}
+Squared midpoint inequality (4.3) on $AC$ at $B,D$ gives deficits $e_B,e_D\ge0$
+and $f=2Bm^2+2Dm^2-BD^2\ge0$ with $Q=e_B+e_D+f$; symmetrically
+$Q=e'_A+e'_C+f'$ on $BD$. Applying (4.3) on $AC$ at $n$ yields
+$2mn^2\le f'/2$, i.e.\ $mn\le\sqrt Q/2$. Since $Bn=q/2$, $Cm=p/2$ exactly
+($p=AC$, $q=BD$), $|Bm-q/2|\le\sqrt Q/2$ and $|Cn-p/2|\le\sqrt Q/2$.
+Midpoint identities give
+$AB^2-CD^2=2(Bm^2-\frac{q^2}4)-2(Cn^2-\frac{p^2}4)+(e_B-e'_C)$,
+each bracket $\le L\sqrt Q$ by factoring, and $|e_B-e'_C|\le Q\le2L\sqrt Q$
+($Q\le4L^2$). Total $\le6L\sqrt Q$; cyclically for the other pair.
+\end{proof}
+The Lean file proves this in inner product spaces
+(\texttt{opp\_sq\_sub\_le}, \texttt{quadrilateral\_bound}), where midpoint
+identities are equalities; the CAT(0) proof above is the same argument with
+inequalities.
+
+\section{Effective Grassmannian estimate}
+Let $B_r$ be the mean squared distance over subspace pairs at level $r$ on
+$m$-subspaces of $\mathbb F_2^{2m}$ (Lemma 11.3 notation), $B_1=1$,
+$\delta_r=r-B_r$, $\theta=\delta_m$.
+
+\begin{lemma}[Deficit propagation]\label{lem:deficit}
+$B_{r+s}\le B_r+B_s$ implies $\delta_{r+s}\ge\delta_r+\delta_s$, hence
+$\delta_r\le\theta$ for all $r\le m$, and averaged $(t,1)$-deficits
+$B_t+B_1-B_{t+1}=\delta_{t+1}-\delta_t\le\theta$.
+\end{lemma}
+This is three lines of algebra (Lean: \texttt{deficit\_le},
+\texttt{avg\_deficit\_le}).
+
+For $\ell=2$, $m=4$: $|\mathcal G|=\binom84_2=200787$, $450$ neighbours per
+subspace, $N_1=90354150$ ordered adjacent pairs, diameter bound
+$L\le m\sqrt{N_1}\le38024$ (chain of $\le m$ adjacent steps). Tuples are ordered
+independent $6$-tuples in $\mathbb F_2^8$; the revised replacement algorithm
+($\le3$ edges/coordinate, $\le18$ total, every new vector outside the current
+span — fixing a flaw in the naive direct-edge step) connects any two tuples;
+each edge contributes $\le2$ type-$(t,1)$ quadruples per pair $\pi$
+(M1: completion replacement; M2: differing-column replacement via intermediate
+completion containing $z+w$, span equality exact). GL-orbit uniformity
+(invariant law + transitivity on $(t,1)$-quadruples) gives
+$\mathbb E Q\le\theta$ per potential quadruple ($\le36$ per pair); QL +
+Cauchy--Schwarz give $\mathbb E|F_\pi-B_t|\le152.8L\sqrt\theta$.
+
+\begin{theorem}[Effective Lemma 11.3, $\ell=2$]\label{thm:eta}
+If $\Delta^{(2)}_p>0$ then $B_4\le(4-\eta)B_1$ with
+$\eta\ge2.06\times10^{-16}(\Delta^{(2)}_p)^2$.
+\end{theorem}
+The same proof gives $\eta\ge c(m,\ell)\Delta^2$ for general $\ell<m$ with
+$c$ from the displayed counts ($L\le m\sqrt{N_1(m)}$,
+$N_1(m)=\binom{2m}{m}_2(2^m-1)(2^{m+1}-2)$).
+
+\section{Quantitative local flattening}
+\begin{theorem}[Lemma 9.5 modulus]\label{thm:modulus}
+Let $H^*$ bound columns in a chain/path, $r=16H^*/\eta$,
+$\tilde\Delta=\min(\Delta,1)$. For $M\ge256(H^*)^2/\eta$ and
+$\eps\le\eps_M:=\frac{10^{-8}}{M}\min\{\eta^2/(H^*)^2,\tilde\Delta^4\eta^2\}$,
+discrepancy $\le\eps$ implies the Lemma 9.5 conclusion at tolerance $\eta$.
+\end{theorem}
+\begin{proof}[Parameter flow]
+Axis centres lie within $2\sqrt{M\eps}$ of axis midpoints (midpoint identity);
+QL gives plane errors $O(\sqrt{r\delta_1})$, $\delta_1=2\sqrt{M\eps}+\eps$;
+frame transport over $\le H^*$ steps $O((H^*)^2\sqrt{\eps/M})$;
+residuals $\le\eta/8$ by the cube argument at side $s_0=\eta/8$
+(Figure~\ref{fig:cube}: scaled error $\sqrt{\delta_1/s_0}$ must be
+$<\tilde\Delta$); altimeter tail $0\le E_r-E_M\le D^2/(2r)$ ($r\ge2D$)
+from squared-distance comparison. The three displayed conditions are
+simultaneously satisfiable exactly at the stated $\eps_M,M_0$.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.1,>=stealth]
+  \draw[thick] (0,0)--(6,0);
+  \foreach \x/\n in {0/0,1.5/1/4,3/1/2,4.5/3/4,6/1}{
+    \fill (\x,0) circle (1.6pt); \node[below] at (\x,-0.55) {$\n$}; }
+  \draw[->] (0,0.35)--(1.5,0.35) node[midway,above]{\tiny insert midpoint};
+  \draw[->] (1.5,0.8)--(3,0.8);
+  \draw[->] (3,0.35)--(4.5,0.35);
+  \node at (3,-1.15) {dyadic insertion: $\lambda=\tfrac12$ at each step (Thm.~\ref{thm:line})};
+\end{tikzpicture}
+\caption{Dyadic points by successive midpoint insertion.}
+\end{figure}
+
+\section{Dyadic line certificates}
+\begin{theorem}[Line subsystem]\label{thm:line}
+Theorem 3.1(1) at $\lambda_a=\lambda_b=d/2$ restructures to a finite subsystem
+$\mathcal G$ (wires) with $\delta=\eps$ by definition. With
+$s=|\mathcal G|$, $e=\lceil\log(16s)/\log(1+\eps)\rceil$, $L=32s2^e$,
+$c_j=\lceil3L\rho_j/(16s)\rceil$ ($\rho_j=f(M)/f(M_j)\in[2^{-e},2^e]$),
+one has $F'(Y)\ge2F'(X)$ for all spectral $F'$ under the no-approximate-point
+assumption, balanced contraction $C_m=f(M)^m$ exactly, and contradiction for
+$t>\log_2K$. Base case $s=3$, $\eps=1$: $e=6$, $L=6144$,
+$c_j=24576,6,3072,48,3072,48$, $\sum c_jf(M_j)/(Lf(M))=3/8$.
+Exact-on-wires bases exist by iterating Thm 3.1(1); distances to
+non-endpoints are forced by the triangle inequality.
+\end{theorem}
+Complexity per insertion: $e=O(\log N/\eps)$, per-party log-dims
+$O(N\log N/\eps)$; resolution $n$ ($N=2^n$) with $\eps\asymp2^{-n}$ gives
+$e=O(n2^n)$. The single non-effective input is the Lemma 2.2 witness
+$(t,K)$, bounded by REP/QSW below.
+
+\section{Square obstruction}
+\begin{theorem}[Certificate $\iff$ exclusion]\label{thm:square}
+For the square ($\ell=2$), finite obstruction certificates (wires only,
+integer data, restriction witness over $\F_p$) exist iff
+$\Delta^{(2)}_p>0$. A certificate with parameters $(s,e,t,K)$ excludes all
+$\eps<\eps_0=2^{1/(6se)}-1$ (for $t\ge2\log_2K$). Enumeration over format
+level $B$ is finite per level ($p^{2^{O(B^3)}}$ candidates) and dovetails to
+a decision procedure for exclusion. Over $\F_2$ no certificate exists
+(Thm 1.2 of~\cite{Euclid}).
+\end{theorem}
+Terminating test cases: triangle-violating metric ($d_{ac}=3$, others $1$):
+certificate $E_{ac}\le E_{ab}\otimes E_{bc}$, $\eps_0=2^{1/3}-1$, found at
+$B=2,t=K=1$. Hamming square via crossing tensors (Thm 4.1 of~\cite{Euclid}),
+formats $2^{O(n)}$, $n$ explicit from the savings inequality.
+
+\section{REP/QSW and citation verification}\label{sec:rep}
+\begin{proposition}[REP $\Rightarrow$ QSW]
+Given a cone representation of $bY-(b+1)X$ ($b=\lfloor1/\eta\rfloor+1$) with
+$N_0$ terms of log-format $\le D$, there is a witness $KY^t\to X^t$ for all $t$
+with $\log_2K=O(|J|^2N_0D+|J|\log(b+1))$ (common denominators,
+$q=R(w)$, $c'$-reuse induction). Proved in full.
+\end{proposition}
+
+\paragraph{Path case (direct).} Interval-cut flattening functionals give cut
+inequalities; interval-flow LP is TU, giving integral routing with $t=1$,
+$D=O(B)$. This proves REP for the line adjacent subsystem, bypassing
+general graph-tensor characterizations.
+
+\paragraph{What the citations actually say (verified).}
+[9]~\cite{CVZ} (arXiv:1609.07476) proves exponent bounds for
+\emph{complete-graph} tensors $K_k$ ($0.77$/edge for $k\ge4$) — no bipartite
+packing characterization. The general claim ``packing inequalities imply
+restriction for arbitrary graphs'' would determine the matrix-multiplication
+exponent from an LP (triangle case) and is false as invoked; it is withdrawn.
+[11]~\cite{ChristandlEtAl} (arXiv:2411.15789) proves sublevel sets are
+Zariski-closed with polynomials explicitly \emph{not exhibited}; its §3
+bounds $\prod\mathrm{subrank}_{ij}\ge\mathrm{rank}_I$ and
+$\mathrm{subrank}_{ij}(T)\ge\mathrm{rank}_i(T)^{1/(k-1)}$ are quantitative,
+but §§2/4 contain no degree bound $T_0$.
+
+\begin{lemma}[U: uniform separation — the remaining input]
+If $X^t$ is separated from restrictions of $Y^t$, some subrank ratio
+$\mathrm{subrank}_{ij}(X^t)/\mathrm{subrank}_{ij}(Y^t)$ exceeds
+$(1+\eta)^{t/(k-1)}$-type growth, uniformly over admissible functionals on
+fixed format, for $t\ge T_0(D,\eta)\le O(k\log(D/\eta)/\eta)$.
+\end{lemma}
+Given Lemma U, polynomial-method REP$^*$ follows:
+$X^t\le\binom{t+D-1}{D-1}Y^t$ for $t\ge T_0$ (span bound as in Lemma 2.1
+of~\cite{Euclid}), whence QSW$_t$ with $M_t^{1/t}\to1$. Motif constants
+$K_{12}$ (absolute, $H=31/16$) and $K_{13}$ (in $\gamma_H,d_0,D$) follow from
+the same bound at absolute/parameter formats.
+
+\section{Mining §§9--15 and the §10 modulus}\label{sec:mining}
+All parameter choices in §§9--15 of~\cite{Euclid} are explicit inequalities in
+earlier ones (table in the research notes): $m\le2\ell$,
+$\alpha=m-\eta/2$, $j_0=\lceil\log(16C_1C_0\max(C',1))/\log(m/\alpha)\rceil+2$,
+$D$ from $t(8C_jD)^t\le D^{m^j}$, $\gamma_H\le2C_1\beta(1+C_0)$;
+$W\ge\lceil\log_2(19(1+2k))/(\pi-1)\rceil+1$; $\delta_0=1/128$,
+$\rho=126/127$, $q_{\min}=4/31$; degrees $d_{i+1}\ge128K_id_i/q_{\min}$;
+$s_0=\lceil\ln(4C^*)/\ln(127/126)\rceil$; $A'\le A+5$. Hence every constant is
+$\le\Phi(\Delta^{-1},k,\pi,A)$ (elementary, tower height $O(s_0)$), conditional
+only on Lemma U (motifs). For §10, iterating packing with
+$t_n=u_n/4$, $b_n=1-u_n/2$ gives $u_{n+1}\le u_n(1+u_n/8)/(1+u_n/4)$,
+$1/u_{n+1}\ge1/u_n+1/16$, $u_n\le16/(n+16)$: target $r>0$ in $O(1/r)$
+iterations — a quantitative $r^*=0$ modulus with tower-height $O(1/r)$ constants.
+
+\section{Formalization}
+The accompanying Lean file (Mathlib v4.36.0) proves Lemma~\ref{lem:ql} for
+inner product spaces, deficit propagation, the $b$-choice, the tail estimate,
+the $\eta$ arithmetic, the $m=4$ counts, a Cauchy--Schwarz step, the
+\S10 profile iteration ($u_n\le16/(n+16)$), and the parameter choices
+($\alpha$, $s_0$, $A'\le A+5$); the
+checker instantiates them and prints axioms (no \texttt{sorry}). CAT(0)
+theory, spectral theory, move-graph averaging, and Lemma U are inputs from
+the sources, flagged as such.
+
+\section{Open problems}
+\begin{enumerate}[leftmargin=*,label=\textbf{O\arabic*.}]
+\item Prove Lemma U by uniformizing [11] §3 growth over admissible functionals
+(extract $T_0(D,\eta)$).
+\item General bipartite restriction characterization beyond paths/cycles.
+\item Extend the Lean formalization from the arithmetic core (profile iteration
+and parameter choices done) to the full §§11--15 semantics.
+\item General REP degree bound (effective tensor Positivstellensatz), expected
+doubly-exponential in $B$ in the worst case.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{Euclid} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of
+tensors}, preprint, 24 Nov 2026.
+\bibitem{Schanuel} OpenAI, \emph{Schanuel's conjecture}, preprint, 9 Dec 2026.
+\bibitem{Strassen} V.~Strassen, The asymptotic spectrum of tensors,
+\emph{J.\ Reine Angew.\ Math.} 384 (1988), 102--152.
+\bibitem{ChristandlEtAl} M.~Christandl, K.~Hoeberechts, H.~Nieuwboer,
+P.~Vrana, J.~Zuiddam, Asymptotic tensor rank is characterized by polynomials,
+arXiv:2411.15789 (2024, rev.\ 2026).
+\bibitem{CVZ} M.~Christandl, P.~Vrana, J.~Zuiddam, Asymptotic tensor rank of
+graph tensors: beyond matrix multiplication, arXiv:1609.07476;
+\emph{Comput.\ Complexity} 28 (2019), 57--111.
+\bibitem{BH} M.~Bridson, A.~Haefliger, \emph{Metric Spaces of Non-Positive
+Curvature}, Springer, 1999.
+\bibitem{MN} M.~Mendel, A.~Naor, Nonlinear spectral calculus and
+super-expanders, \emph{Publ.\ Math.\ IHÉS} 119 (2014), 1--95.
+\end{thebibliography}
+\end{document}
