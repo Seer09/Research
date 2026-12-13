@@ -1,12 +1,10 @@
 import Mathlib
 
-
 /-!
 # Seer09 — Euclidean prices, Schanuel dimension, and effective flats
 
 Formalization (Lean 4.36.0 / Mathlib v4.36.0) of the proved core of the
-accompanying papers `Seer09_EuclideanSchanuel.tex` and
-`Seer09_ArithmeticSpectralFlats.tex`:
+accompanying paper `Seer09_ArithmeticSpectralFlats.tex`:
 
 * `midpoint_identity` — parallelogram identity at a midpoint.
 * `opp_sq_sub_le` / `quadrilateral_bound` — quantitative flat-quadrilateral
@@ -22,11 +20,15 @@ accompanying papers `Seer09_EuclideanSchanuel.tex` and
   `u_n ≤ 16 / (n + 16)`.
 * `exists_alpha`, `exists_s0`, `A'_bound` — §11/§13/§15 parameter choices.
 
+(P7 lemmas — slice/square/vertex/edge relations and Lemma M1
+union-bound arithmetic — live in the separate P7 file
+`P7_EuclideanPoints_over_C/lean/Seer09_P7_EuclideanPoints.lean`.)
+
 No `sorry` is used. CAT(0) spectral theory and the move-graph averaging are
 inputs from the source papers, not reproved here.
 -/
 
-namespace Seer09Euclidean
+namespace Seer09ArithmeticSpectralFlats
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -442,167 +444,5 @@ theorem A'_bound {A : ℕ} {b : ℝ} (hb0 : 0 < b) (hb1 : b ≤ 1 / 100) :
   rw [hcast]
   linarith [h2, hb1]
 
-/-- Triangle slice characterization: `a, b, c ∈ [0,1]`, `a + b + c = 2` iff there are
-`θ₁, θ₂, θ₃ ≥ 0` summing to `1` with `a = 1 - θ₃`, `b = 1 - θ₁`, `c = 1 - θ₂`
-(the support-functional parameterisation of the Euclidean/support slice). -/
-theorem slice_iff_exists_theta {a b c : ℝ} :
-    (0 ≤ a ∧ a ≤ 1 ∧ 0 ≤ b ∧ b ≤ 1 ∧ 0 ≤ c ∧ c ≤ 1 ∧ a + b + c = 2) ↔
-    ∃ θ1 θ2 θ3 : ℝ, 0 ≤ θ1 ∧ 0 ≤ θ2 ∧ 0 ≤ θ3 ∧ θ1 + θ2 + θ3 = 1
-      ∧ a = 1 - θ3 ∧ b = 1 - θ1 ∧ c = 1 - θ2 := by
-  constructor
-  · rintro ⟨ha0, ha1, hb0, hb1, hc0, hc1, hsum⟩
-    refine ⟨1 - b, 1 - c, 1 - a, by linarith, by linarith, by linarith, by linarith,
-      by ring, by ring, by ring⟩
-  · rintro ⟨θ1, θ2, θ3, h1, h2, h3, hsum, ha, hb, hc⟩
-    refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith,
-      by linarith, by linarith⟩
 
-/-- Square separation: the square's Euclidean wire values
-(`1/2` on edges, `√2/2` on diagonals) admit no support parameters `θᵢ + θⱼ`. -/
-theorem square_not_support :
-    ¬ ∃ θ1 θ2 θ3 θ4 : ℝ, θ1 + θ2 = 1 / 2 ∧ θ2 + θ3 = 1 / 2 ∧ θ3 + θ4 = 1 / 2
-      ∧ θ4 + θ1 = 1 / 2 ∧ θ1 + θ3 = Real.sqrt 2 / 2 ∧ θ2 + θ4 = Real.sqrt 2 / 2 := by
-  rintro ⟨θ1, θ2, θ3, θ4, h12, h23, h34, h41, h13, h24⟩
-  have hsqrt : (1 : ℝ) < Real.sqrt 2 := (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
-  linarith [h12, h23, h34, h41, h13, h24, hsqrt]
-
-/-- Vertex extremality in the triangle region: `a, c ≤ 1`, `a + b + c ≥ 2`, `b = 0`
-force `(a, c) = (1, 1)` (flattening vertex). -/
-theorem vertex_extreme {a b c : ℝ} (ha : a ≤ 1) (hc : c ≤ 1) (hsum : 2 ≤ a + b + c)
-    (hb : b = 0) : a = 1 ∧ c = 1 := by
-  constructor <;> linarith
-
-/-- Edge relation (Schönhage degeneration output, arithmetic form):
-`γ₂ = 1` and `γ₁ + γ₂ + γ₃ = 2` force `γ₁ + γ₃ = 1`. -/
-theorem edge_relation {γ1 γ2 γ3 : ℝ} (h2 : γ2 = 1) (hsum : γ1 + γ2 + γ3 = 2) :
-    γ1 + γ3 = 1 := by linarith
-
-/-- Slice relation: on the plane `a + b + c = 2`, every degree-`d` monomial
-identity `(a + b + c - 2) * a ^ d = 0` holds (failure of Sym^d independence
-when `ω = 2` at γ-level). -/
-theorem slice_monomial_relation {a b c : ℝ} (hsum : a + b + c = 2) (d : ℕ) :
-    (a + b + c - 2) * a ^ d = 0 := by
-  have h : a + b + c - 2 = 0 := by linarith
-  rw [h]
-  simp
-
-/-- Existence of a dimension bound `N₀` dominating any real constant
-(the arithmetic core of the union-bound choice in Lemma M1). -/
-theorem exists_N0 (C : ℝ) : ∃ N : ℕ, C ≤ (N : ℝ) :=
-  exists_nat_ge C
-
-/-- Union-bound arithmetic: if `log (2M/δ) ≤ x` then `M * 2 * exp (-x) ≤ δ`. -/
-theorem union_bound_exp {M δ x : ℝ} (hM : 0 < M) (hδ : 0 < δ)
-    (hx : Real.log (2 * M / δ) ≤ x) : M * 2 * Real.exp (-x) ≤ δ := by
-  have hpos : (0 : ℝ) < 2 * M / δ := by positivity
-  have h1 : Real.exp (-x) ≤ Real.exp (-Real.log (2 * M / δ)) :=
-    Real.exp_le_exp.mpr (by linarith [hx])
-  rw [Real.exp_neg, Real.exp_log hpos, inv_div] at h1
-  have h2 : M * 2 * Real.exp (-x) ≤ M * 2 * (δ / (2 * M)) :=
-    mul_le_mul_of_nonneg_left h1 (by positivity)
-  refine h2.trans_eq ?_
-  have hMne : M ≠ 0 := ne_of_gt hM
-  field_simp
-  ring
-
-end Seer09Euclidean
-
-/-!
-# Checker for `Seer09_EuclideanSchanuel.lean` (comparator file)
-
-Elaboration checks:
-* every main theorem is present with the expected type (`#check`);
-* concrete instantiations elaborate (QL at zero points, deficit propagation
-  on the identity sequence, the `η` existence theorem at `Δ2 = 1, L = 1`);
-* `#print axioms` for the main theorems — only the standard axioms
-  (`propext`, `Classical.choice`, `Quot.sound`) may appear; in particular
-  no `sorryAx`.
-
-Standalone comparator file: the contents of `Seer09_EuclideanSchanuel.lean`
-are inlined above (importing `Mathlib` only), so this file builds as a
-single module (e.g. renamed to `Challenge.lean`) in a Lake project
-requiring Mathlib v4.36.0, with no other local modules on the search path.
--/
-
-open Seer09Euclidean
-
-#check @Seer09Euclidean.midpoint_identity
-#check @Seer09Euclidean.opp_sq_sub_le
-#check @Seer09Euclidean.quadrilateral_bound
-#check @Seer09Euclidean.quadDeficit_nonneg
-#check @Seer09Euclidean.deficit_le
-#check @Seer09Euclidean.avg_deficit_le
-#check @Seer09Euclidean.exists_b
-#check @Seer09Euclidean.tail_bound
-#check @Seer09Euclidean.eta_exists
-#check @Seer09Euclidean.qbinom84
-#check @Seer09Euclidean.neighbors_m4
-#check @Seer09Euclidean.sum_sq_le_card_mul_sum_sq
-#check @Seer09Euclidean.B_le
-#check @Seer09Euclidean.profSeq_bound
-#check @Seer09Euclidean.exists_alpha
-#check @Seer09Euclidean.exists_s0
-#check @Seer09Euclidean.A'_bound
-#check @Seer09Euclidean.slice_iff_exists_theta
-#check @Seer09Euclidean.square_not_support
-#check @Seer09Euclidean.vertex_extreme
-#check @Seer09Euclidean.edge_relation
-#check @Seer09Euclidean.slice_monomial_relation
-#check @Seer09Euclidean.exists_N0
-#check @Seer09Euclidean.union_bound_exp
-
-/-- QL instantiated at coincident points in `ℝ`: all distances `0 ≤ 0`. -/
-example :=
-  quadrilateral_bound (E := ℝ) (L := 0) (A := 0) (B := 0) (C := 0) (D := 0)
-    (by norm_num) (by simp) (by simp) (by simp) (by simp) (by simp) (by simp)
-
-/-- Deficit propagation on the identity sequence `B n = n`. -/
-example : ∀ r : ℕ, r ≤ 5 → (r : ℝ) - (r : ℝ) ≤ (5 : ℝ) - (5 : ℝ) := by
-  intro r hr
-  exact deficit_le (B := fun n : ℕ => (n : ℝ)) (m := 5) rfl (by norm_num)
-    (by intro a b _; simp) r hr
-
-/-- The `η` existence theorem at `Δ2 = 1`, `L = 1`. -/
-example : ∃ η : ℝ, 0 < η ∧ 917 * (1 : ℝ) * Real.sqrt η + 6 * η < 1
-    ∧ η = (1 / (1834 * (1 : ℝ))) ^ 2 :=
-  eta_exists (by norm_num) (by norm_num) (by norm_num)
-
-/-- The `b`-choice at `η = 1/2`: some natural `b` with `b * (1/2) > 1`. -/
-example : ∃ b : ℕ, 1 < (b : ℝ) * (1 / 2) ∧ (b : ℝ) ≤ 1 / (1 / 2 : ℝ) + 1 :=
-  exists_b (by norm_num)
-
-/-- Counts used in Milestone 2. -/
-example : (255 * 127 * 63 * 31) / (15 * 7 * 3 * 1) = 200787 ∧ 15 * 30 = 450 :=
-  ⟨qbinom84, neighbors_m4⟩
-
-#print axioms Seer09Euclidean.midpoint_identity
-#print axioms Seer09Euclidean.opp_sq_sub_le
-#print axioms Seer09Euclidean.quadrilateral_bound
-#print axioms Seer09Euclidean.quadDeficit_nonneg
-#print axioms Seer09Euclidean.deficit_le
-#print axioms Seer09Euclidean.avg_deficit_le
-#print axioms Seer09Euclidean.exists_b
-#print axioms Seer09Euclidean.tail_bound
-#print axioms Seer09Euclidean.eta_exists
-#print axioms Seer09Euclidean.qbinom84
-/-- §10 profile bound at `n = 0`. -/
-example : profSeq 0 ≤ 16 / ((0 : ℝ) + 16) := profSeq_bound 0
-
-/-- §11 `α` choice at `m = 4`, `η = 1`. -/
-example : ∃ α ε : ℝ, α = 4 - (1 : ℝ) / 2 ∧ ε = 1 / (2 * (4 - 1)) ∧ 1 < α ∧ α < 4
-    ∧ α = (4 - 1) * (1 + ε) :=
-  exists_alpha (by norm_num) (by norm_num) (by norm_num)
-
-/-- §13 `s0` choice at `C = 1`, `ρ = 1/2`. -/
-example : ∃ s : ℕ, (1 : ℝ) * (1 / 2) ^ s ≤ 1 / 4 :=
-  exists_s0 (by norm_num) (by norm_num) (by norm_num)
-
-/-- §15 `A'` bound at `A = 10`, `b = 1/100`. -/
-example : ⌈(1 / 100 : ℝ) * ⌈((10 : ℕ) : ℝ) / (1 / 100)⌉₊ + 4⌉₊ ≤ 10 + 5 :=
-  A'_bound (by norm_num) (by norm_num)
-
-#print axioms Seer09Euclidean.sum_sq_le_card_mul_sum_sq
-#print axioms Seer09Euclidean.profSeq_bound
-#print axioms Seer09Euclidean.exists_alpha
-#print axioms Seer09Euclidean.exists_s0
-#print axioms Seer09Euclidean.A'_bound
+end Seer09ArithmeticSpectralFlats
