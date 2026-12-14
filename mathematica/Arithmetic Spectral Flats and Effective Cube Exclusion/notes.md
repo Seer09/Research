@@ -71,8 +71,12 @@ restriction beyond paths, full §§11–15 formalization.
 
 ## A.I. use
 
+- Working on Research used some ideas with OpenAI release(preprint)
 - Had some fun ideas used some open-source models(DeepSeek, GLM etc.) to make
 - it into a feasible result still looking into the expansion.
+- They can have mistakes but it mostly playing with ideas
+- working on deep understanding solving some problems myself.
+- will show more results on these time to time.
 
 ## Citations
 
