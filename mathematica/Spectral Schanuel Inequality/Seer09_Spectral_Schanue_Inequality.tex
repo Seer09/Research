@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Spectral Schanuel Inequality: A Price/Width Functional on Period Data},pdfauthor={Seer09}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rkQ}{\operatorname{rk}_{\Q}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\title{\bfseries Spectral Schanuel Inequality:\\
+A Price/Width Functional on Period Data Making
+$\trdeg\ge\rkQ$ a Mean-Width/CAT(0) Inequality}
+\author{Seer09}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We put a \emph{price/width functional} on period data and restate
+Schanuel's inequality as a mean-width/CAT(0) inequality:
+$\trdeg_{\Q}\Q(z,e^z)\ge\rkQ z$ becomes $\rho_d>0$ in every degree.
+For period data $(z,e^z)$ with Galois
+translates $v_g$ in $(\Sym^d)^*$ in every degree $d$
+(\cite{SchanuelS} \S3 mechanism), placed in a Euclidean flat so that
+spectral price equals mean width (\cite{Euclid} Thm.~5.3), define the
+symmetrized translate hull $S_{\mathrm{sym}}=\{\pm v_g\}$, its
+origin-inradius $\rho_d$, and its price
+$\mathcal P_d:=W(S_{\mathrm{sym}})$. We prove
+$\rho_d>0\iff$ spanning (linear algebra) and
+$\mathcal P_d\ge C_D\rho_d\ge2\rho_d$ ($C_D$ the unit-ball width):
+the \emph{minimum} width, not the average, carries the inequality,
+and symmetrization is essential. The resulting Spectral Schanuel
+Inequality --- $\rho_d>0$ for all $d$, quantitatively
+$\rho_d\ge k^{-o(1)}$ in lattice-normalized metrics --- is shown
+equivalent in form to $\trdeg\ge\rkQ$ modulo the spanning mechanism
+and a flagged Cramer/height step (G1). Naive forms are refuted:
+unsymmetrized average width (affine vs linear spanning) and
+argument-site prices (rational scaling) fail by explicit
+counterexamples, and Alexandrov--Fenchel/Kubota do not propagate
+across degrees. In CAT(0) placements the flat identity is the
+Euclidean comparison; quadrilateral stability (companion P2) controls
+the deficits entering width estimates. Conditional inputs are
+flagged throughout; no unconditional $\rho_d$ bound is claimed.
+\end{abstract}
+
+\section{Introduction: pricing period data}
+Schanuel's conjecture~\cite{SchanuelS} asserts
+$\trdeg_{\Q}\Q(z,e^z)\ge\rkQ z$: the numbers $z$ and $e^z$ together
+transcend at least as much as the $\Q$-rank of $z$. Two source
+mechanisms suggest a geometric reformulation. In~\cite{SchanuelS}
+\S3 the inequality is driven by \emph{spanning}: Galois translates
+of period integrals span polynomial spaces $A_d$ in every degree
+$d$, after which a fixed-line test excludes rational relations.
+In~\cite{Euclid} \S5.2, \emph{mean width is a spectral price}:
+on a Euclidean flat, the price of a shared label on sites $V$
+equals $W(V)$ (Thm.~5.3 there). Pricing the translate configuration
+therefore converts spanning into a width statement.
+
+This paper defines that price/width functional on period data,
+proves the width--inradius comparison, states the resulting
+Spectral Schanuel Inequality precisely (with its conditional
+quantitative form), and refutes the naive variants that would make
+the average width or the argument sites carry the inequality.
+The verdicts:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Candidate & Statement & Verdict\\
+\midrule
+C1 unsymmetrized average width & $W_d>0\ \forall d\iff$ trdeg$\ge$rk & False (\S4)\\
+C3 argument-site price & $W(\{0,z_j\})\ge F(\rkQ z)$ & False (\S4)\\
+C2 symmetrized price/inradius & $\mathcal P_d\ge C_D\rho_d$, $\rho_d>0\iff$ spanning & Proved (\S3)\\
+C4 AF/Kubota propagation & AF propagates across degrees $d$ & False (\S6)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The slogan: \emph{Schanuel is not an average-width inequality; it is
+a minimum-width (inradius) inequality, whose average shadow is the
+spectral price.} The arithmetic content --- quantitative lower
+bounds on $\rho_d$ in lattice-normalized metrics --- is located
+exactly, with the remaining gap (translate-entry heights, G1)
+flagged by name.
+
+\section{Period data and the price/width functional}
+\subsection{Period data and translates}
+Period data means $(z,e^z)$ for $z=(z_1,\dots,z_m)\in\mathbb{C}^m$,
+with $z_j=\int_{\exp(sz_j)}du/u$ and loop period $\theta=2\pi i$,
+worked in the group $\mathcal{M}=\{(a,b)\}$ of matrices
+$\bigl(\begin{smallmatrix}a&b\\0&1\end{smallmatrix}\bigr)$ acting
+on the Tate line (\cite{SchanuelS} \S3.1--3.2; period matrices as
+in~\cite{Bertolin, BakkerT}). For fixed $d$, $A_d$ is rational
+polynomials of total degree $\le d$ in $(a,b)$; homogenizing gives
+$A_d\cong\Sym^dA_1$. Left translation $\pi(g)p(u)=p(g^{-1}u)$ and
+evaluation $e_0$ at $(1,0)$ give translates
+$e_0\circ\pi(g)$ evaluating at $g^{-1}$. The arithmetic image is
+Zariski dense in the group $H$ cut out by
+$\lambda b=r_\lambda(a-1)$ for torsion monomials $\lambda$
+(\cite{SchanuelS} Lemma~3.1, Kummer image), and ``a polynomial
+annihilated by all the translates vanishes on a Zariski dense set
+in $\mathcal{M}$ and is zero'' (Proposition~3.2 there, algebraic
+endpoints). For transcendental endpoints, orbit/index estimates
+(\S4 there) supply small-coefficient equations and exact vanishing
+from approximation (\S5 below).
+
+\subsection{Real form, symmetrized hull, inradius}
+The dual $A_d^*$ is a $\Q$-vector space; width needs a real
+Euclidean form. We use the monomial real form
+($A_d^*\otimes\R$ via the $\Sym^dA_1$ monomial basis, standard
+inner product). Quantitative widths depend on the form, but
+\emph{positivity} of the predicates below does not
+(finite-dimensional norm equivalence); [S]'s saturated
+$\mathbb{Z}_2$-lattices provide the arithmetic scale class, and
+Hodge polarizations are an alternative canonical candidate not
+used by [S] quantitatively.
+
+Let $v_g=e_0\circ\pi(g)\in V:=A_d^*\otimes\R$,
+$S=\{v_g\}$, $S_{\mathrm{sym}}=\{\pm v_g\}$, and
+$\rho_d=\min_{|u|=1}\max_g|\langle u,v_g\rangle|$, the inradius
+at $0$ of $\mathrm{conv}(S_{\mathrm{sym}})$: the largest centred
+ball fitting in the symmetrized hull. Symmetrization is essential:
+minimum (unsymmetrized) width alone is not the predicate, since
+$w_d=0$ also when all $\langle u,v_g\rangle$ equal a nonzero
+constant (orbits on affine hyperplanes, which can still span
+linearly). Edge case $d=0$: $S=\{1\}\subset\R$ has
+$W(S)=0$ unsymmetrized, while $S_{\mathrm{sym}}=\{\pm1\}$ has
+$\rho_0=1$ and $W(S_{\mathrm{sym}})=2$ --- spanning holds and the
+symmetrized price sees it.
+
+\subsection{Width as price; CAT(0) placements}
+For convex $K\subset\R^D$, $s_K(u)=\max_{x\in K}\langle u,x\rangle$
+and (\cite{Euclid} \S5.2)
+\[
+W(K)=\sqrt{2\pi}\,\mathbb{E}\,s_K(G)
+=\int_{S^{D-1}}s_K(u)\,d\sigma_D(u)
+=\frac12\int_{S^{D-1}}(s_K(u)+s_K(-u))\,d\sigma_D(u),
+\]
+with $G\sim N(0,I_D)$ and $\sigma_D$ rotation-invariant,
+normalized so a segment has mean width its length
+($\sigma_D(S^{D-1})=C_D=2\sqrt\pi\,\Gamma((D+1)/2)/\Gamma(D/2)$,
+the unit-ball width $W(B^D)\ge2$); $W(\text{singleton})=0$.
+Minkowski subadditivity holds via midpoint placements. Placing
+$S_{\mathrm{sym}}$ in a Euclidean flat in a spectral space, the
+price of a binary label shared by its sites is by Thm.~5.3 of
+\cite{Euclid} exactly $\mathcal P_d:=W(S_{\mathrm{sym}})$
+($q$-valued price $(\log_2q)\mathcal P_d$, recorded as parallel
+form only). Under abstract placement this is tautological; the
+canonical realization via presentations of \cite{OpenAI19} is the
+missing interface (open problem O3, \S7).
+
+In a flat the comparison below is Euclidean averaging. For
+general CAT(0) placements, quadrilateral stability (companion
+P2: $|AB^2-CD^2|\le6L\sqrt Q$ in CAT(0) spaces) controls the
+deficits $Q$ entering width estimates for hulls assembled from
+quadrilaterals; we use this only as the stability backdrop ---
+the proved inequality of \S3 is the flat comparison, and no
+stronger CAT(0) width theorem is claimed.
+
+\section{The Spectral Schanuel inequality}
+\begin{proposition}[Inradius $=$ spanning; price comparison]
+\label{prop:inradius}
+$\rho_d>0$ iff $\{v_g\}$ spans $V$. Moreover, with
+$C_D=2\sqrt\pi\,\Gamma((D+1)/2)/\Gamma(D/2)=\sigma_D(S^{D-1})$,
+\[
+\mathcal P_d
+=\int_{S^{D-1}}\max_g|\langle u,v_g\rangle|\,d\sigma_D(u)
+\ge C_D\rho_d\ge2\rho_d .
+\]
+\end{proposition}
+\begin{proof}[Sketch]
+$\rho_d=0$ iff some unit $u$ annihilates all $v_g$ (compactness
+of the sphere) iff the annihilator is nonzero iff not spanning.
+$\mathrm{conv}(S_{\mathrm{sym}})$ is centrally symmetric, so
+$0$ is interior iff full-dimensional iff spanning after
+symmetrization. The width inequality is averaging versus minimum
+of the support function $h(u)=\max_g|\langle u,v_g\rangle|\ge\rho_d$:
+integrate over $\sigma_D$ for the first inequality;
+$C_D=W(B^D)\ge W(B^1)=2$ by monotonicity of mean width under
+inclusion ($B^1$ embeds isometrically in $B^D$).
+\end{proof}
+
+\begin{conjecture}[Spectral Schanuel inequality]\label{conj:ssi}
+For period data $(z,e^z)$ as above, in the lattice-normalized
+monomial metric:
+\begin{enumerate}[label=(\roman*)]
+\item (qualitative) $\rho_d>0$ for every $d$, equivalently
+$\mathcal P_d>0$ for every $d$;
+\item (quantitative, conditional form) $\rho_d\ge k^{-o(1)}$,
+hence $\mathcal P_d\ge C_Dk^{-o(1)}$, where $k$ is the orbit
+parameter of \cite{SchanuelS} \S4.
+\end{enumerate}
+\end{conjecture}
+
+By Proposition~\ref{prop:inradius}, (i) is spanning in every
+degree; by the mechanism of \cite{SchanuelS} (Prop.~3.2 there for
+algebraic endpoints, orbit estimates for transcendental ones),
+spanning in every degree is the engine proving
+$\trdeg_{\Q}\Q(z,e^z)\ge\rkQ z$ via the fixed-line test of
+\cite{OpenAI19}. Thus the Spectral Schanuel Inequality is the
+mean-width/CAT(0)-flat restatement of Schanuel's inequality:
+\emph{the symmetrized period hulls have positive inradius in
+every degree, quantitatively subpower-small inradius at worst.}
+Item (ii) is conditional on the flagged template of \S5
+(Cramer/minor step verified internally; gap G1 = translate-entry
+height bounds inside Thm~6.1 of \cite{OpenAI19}, not on arXiv).
+No unconditional numeric $\rho_d$ bound is claimed.
+
+\section{Refuted naive price/width forms}
+\subsection{C3: argument sites}
+For sites $\{0,z_1,z_2\}\subset\mathbb{C}\cong\R^2$ with
+$W=\mathrm{perimeter}/2$ in [E]'s normalization:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$z$ & $\rkQ z$ & $W$\\
+\midrule
+$(1,2)$ & 1 & $2.000$\\
+$(1,\sqrt2)$ & 2 & $1.414$\\
+$(1,i)$ & 2 & $1.707$\\
+$(1/100,i/100)$ & 2 & $0.017$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rational scaling preserves $\rkQ$ exactly and scales $W$ by the
+same factor, so no bound $W\ge F(\rkQ)>0$ or reverse can hold;
+and $(1,2)$ (rk $1$) has larger $W$ than $(1,\sqrt2)$ (rk $2$).
+Argument-site mean width is homogeneous in the values; rational
+rank is not. C3 is refuted. (Thm~5.3's price form must instead be
+applied to translate configurations in $(\Sym^d)^*$, \S2.3.)
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=stealth]
+  \begin{scope}
+    \node at (0.9,1.05) {$(1,2)$: rk $1$, $W=2$};
+    \draw[thick] (0,0)--(2,0);
+    \foreach \x/\l in {0/$0$,1/$1$,2/$2$}
+      {\fill (\x,0) circle (1.5pt) node[below=2pt] {\l};}
+  \end{scope}
+  \begin{scope}[xshift=4.6cm]
+    \node at (0.9,1.05) {$(1,\sqrt2)$: rk $2$, $W=\sqrt2$};
+    \draw[thick] (0,0)--(1.414,0);
+    \foreach \x/\l in {0/$0$,1/$1$,1.414/$\sqrt2$}
+      {\fill (\x,0) circle (1.5pt) node[below=2pt] {\l};}
+  \end{scope}
+  \begin{scope}[xshift=9.2cm]
+    \node at (0.55,1.35) {$(1,i)$: rk $2$};
+    \coordinate (O) at (0,0); \coordinate (X) at (1,0);
+    \coordinate (Y) at (0,1);
+    \draw[thick] (O)--(X)--(Y)--cycle;
+    \foreach \p/\l in {O/$0$,X/$1$,Y/$i$}
+      {\fill (\p) circle (1.5pt) node[below=2pt] {\l};}
+  \end{scope}
+\end{tikzpicture}
+\caption{C3 counterexamples: rational rank is not read off
+from argument-site mean width (rational scaling preserves
+rk and scales $W$).}
+\label{fig:c3}
+\end{figure}
+
+\subsection{C1: unsymmetrized average width}
+$W(S)>0\iff\dim\mathrm{aff}(S)\ge1$, while spanning is linear,
+not affine. In $\R^3$ the triangle with vertices
+$(1,0,0)$, $(0,1,0)$, $(1,1,0)$ has $W=1.707>0$ in its affine span
+but annihilator $e_3$: positive average width with failed
+spanning --- the abstract form of [S]'s $H\ne\mathcal{M}$ case,
+where the orbit lies in the hyperplane cut by
+$\lambda b-r_\lambda(a-1)=0$. Conversely $d=0$ spans with
+unsymmetrized $W(S)=0$ (its symmetrization has
+$W(S_{\mathrm{sym}})=2$). C1 fails in both directions; the
+symmetrized price $\mathcal P_d$ of \S2 is the correct functional.
+
+\section{Quantitative translation (conditional template)}
+\S4.1 of~\cite{SchanuelS} supplies: fine-sheet approximation
+$\sup_S|p-x|=o(e^{-Ck})$ for every fixed $C$; the gap estimate
+(bounded-degree, subpower-height polynomials are either
+identically zero on the sheet or $\ge\exp(-k^\gamma)$ in modulus,
+fixed $\gamma>0$); and the orbit estimate ([19] Thm~6.1 there):
+the translate module of $e_0$ in $A_d$ has a rational basis of
+subpower height and index $\le k^{o(1)}$ in its saturation.
+Approximation beats the gap for large $k$, forcing exact vanishing.
+
+Conditional translation to inradius (template, flagged): with
+saturated-lattice basis vectors expressed as
+$\mathbb{Z}$-combinations of translates with coefficients
+$\le k^{o(1)}$ (Cramer/minor bound from subpower heights ---
+internal minors proof done; translate-entry heights inside
+Thm~6.1 of \cite{OpenAI19} remain the gap G1, that preprint
+being not on arXiv), dual-basis norm bounds give
+$\rho_d\ge k^{-o(1)}$ in lattice-normalized monomial metric;
+hence $\mathcal P_d\ge C_D\rho_d\ge2\rho_d$ inherits subpower
+lower bounds (Conjecture~\ref{conj:ssi}(ii)). The gap scale
+$\exp(-k^\gamma)$ is weaker than $k^{-o(1)}$ and is the input
+[S] actually uses. No unconditional numeric $\rho_d$ bound
+is claimed.
+
+\section{Alexandrov--Fenchel does not propagate}
+$W(K)$ is a constant multiple of the first mixed volume
+$V(K,B,\dots,B)$, and Kubota's formula expresses it as mean
+projection volume; AF gives log-concavity across bodies in
+\emph{one} ambient space. Degree $d$ lives in $V_d=A_d^*$ of
+dimension $\binom{d+s+1}{s+1}$: no AF statement relates distinct
+$d$. Finite counterexample (script-verified):
+$\{\pm e_1,\pm e_2\}$ spans $\R^2$ ($\rho_1>0$) but degree-2
+symmetric tensors span $2$ of $3$ dimensions and degree-3 only
+$2$ of $4$ ($\rho_2=\rho_3=0$), while rotation orbits span in
+every degree. Propagation across $d$ for group orbits is
+Zariski density in $H$ (\cite{SchanuelS} Lemma~3.1), an algebraic
+mechanism invisible to width inequalities on finite hulls. C4 is
+refuted as a mechanism; the price $\mathcal P_d$ remains the
+averaged shadow $W(S_{\mathrm{sym}})\ge C_D\rho_d\ge2\rho_d$ in
+each degree separately.
+
+\section{Formalization and open problems}
+The companion Lean~4.36/Mathlib file
+(\texttt{Seer09\_P1\_\allowbreak SpectralSchanuel.lean}, namespace
+\texttt{Seer09P1\allowbreak SpectralSchanuel}, with standalone checker)
+formalizes only elementary arithmetic skeletons: the
+one-dimensional annihilator criterion, the hyperplane coordinate
+vanishing, the triangle width value, the diamond inradius squared,
+average-versus-minimum, and segment scaling homogeneity. No
+mean-width theory, spanning theorem, or Schanuel claim is
+formalized.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Unconditional $\rho_d$ bound.} Verify the Cramer
+step against translate-entry heights inside Thm~6.1 of
+\cite{OpenAI19} (gap G1; preprint not on arXiv), giving
+Conjecture~\ref{conj:ssi}(ii) unconditionally in
+lattice-normalized metrics.
+\item \textbf{Canonical real form.} Compare lattice-normalized
+monomial metric with Hodge polarization for quantitative
+$\rho_d$; uniformity in $d$ beyond fixed $d$ (\cite{SchanuelS}
+\S7 chooses $d$ large; $k^{-o(1)}$ constants depend on $d$).
+\item \textbf{Canonical price realization.} Abstract placement
+makes price $=W$ tautological (Thm~5.3); realization
+via~\cite{OpenAI19} presentations (heights $\leftrightarrow$
+certificate formats) is the missing interface.
+\item \textbf{Differential route.} Thm~1.5 (cf.~\cite{Ax}):
+inradius in finite quotients of $\Omega_{\mathbb{C}/\mathbb{Q}}$
+is formally equivalent to independence, but test functionals are
+tuple-adapted dual bases (no canonical orbit/heights), so the
+form is tautological unlike the $\Sym^d$ route.
+\item \textbf{CAT(0) width theory.} Promote the flat comparison
+of \S3 to genuine CAT(0) placements: quantitative width/inradius
+estimates with deficit $Q$ bounds from companion quadrilateral
+stability, uniform over placements.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{-4pt}
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+\bibitem{SchanuelS} \emph{Schanuel's conjecture}, 2026
+preprint (workspace source [S]; Thm~1.1, \S3.3, Lemma~3.1,
+\S4.1).
+\bibitem{Euclid} \emph{Euclidean geometry in the asymptotic
+spectrum of tensors}, 2026 preprint (workspace source [E];
+\S5.2, Thm~5.3).
+\bibitem{P2comp} Seer09, \emph{Arithmetic spectral flats and
+effective cube exclusion}, 2026 (companion P2: CAT(0)
+quadrilateral stability QL; tree/cycle edge-cut REP).
+\bibitem{OpenAI19} OpenAI, \emph{Monodromy and algebraic
+relations among periods}, OpenAI Math Release preprint
+OAI:Monodromy-and-algebraic-relations-among-periods-December-11-2026, 2026.
+\bibitem{BakkerT} Bakker, Tsimerman, \emph{Functional
+transcendence of periods and the geometric Andr\'e--Grothendieck
+period conjecture}, Forum Math.\ Sigma \textbf{13} (2025) e97.
+\bibitem{Bertolin} Bertolin, \emph{P\'eriodes de 1-motifs et
+transcendance}, J.\ Number Theory \textbf{97} (2002) 204--221.
+\bibitem{Ax} Ax, \emph{On Schanuel's conjectures}, Ann.\ of
+Math.\ (2) \textbf{93} (1971), 252--268.
+\end{thebibliography}
+
+\end{document}

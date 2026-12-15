@@ -51,7 +51,8 @@ explicit dyadic-line certificates with closed-form parameters
 $e=\lceil\log(16s)/\log(1+\eps)\rceil$, $L=32s2^e$; a finite-obstruction
 characterization of square exclusion with explicit margin; a reduction of
 effective spectral comparison (QSW) to a cone-representation bound REP, proved
-for path graph tensors directly and reduced in general to one named lemma
+for path, tree and cycle graph tensors directly (edge-cut subsystems) and
+reduced in general to one named lemma
 (Lemma U) extracted from tensor-to-matrix growth bounds; verification that the
 two external citations usually invoked here do \emph{not} supply the needed
 characterizations ([9] is complete-graph exponent bounds, arXiv:1609.07476;
@@ -107,10 +108,13 @@ $c_j=24576,6,3072,48,3072,48$.
 exist iff $\Delta^{(2)}_p>0$, with margin $\eps_0=2^{1/(6se)}-1$; enumeration
 levels and terminating test cases.
 \item \textbf{REP/QSW} (\S\ref{sec:rep}): REP$\Rightarrow$QSW with explicit
-$\log K$ (proved); REP-line direct (interval LP/TU); REP-square via exterior
-tensors; general REP$^*$ modulo Lemma U (uniform tensor-to-matrix separation),
-whose quantitative core is verified in~\cite{ChristandlEtAl} Thm.~3.2/Cor.~3.3
-but whose degree bound $T_0$ is \emph{not} in [11] as published.
+$\log K$ (proved); REP-line/tree/cycle direct (interval/subtree/circulation
+flows, directed TU, $t=1$); REP-square also via exterior
+tensors; general REP$^*$ modulo Lemma U (uniform tensor-to-matrix separation)
+with explicit $T_0(k,D,\eta)$ assembled from the verified quantitative
+steps in~\cite{ChristandlEtAl} (Thm.~2.2 span rate, Thm.~3.2/Cor.~3.3 growth);
+the separation step is via Sakabe minimax~\cite{SDW}, cited (quantitative
+rates~\cite{DSW} reduce O1 to Lemma~Q; companion attempt note).
 \item \textbf{Mining} (\S\ref{sec:mining}): every parameter choice in
 §§9--15 of~\cite{Euclid} bounded by an explicit $\Phi(\Delta^{-1},k,\pi,A,\cdot)$,
 and the §10 profile modulus $u_n\le16/(n+16)$.
@@ -255,8 +259,8 @@ simultaneously satisfiable exactly at the stated $\eps_M,M_0$.
 \centering
 \begin{tikzpicture}[scale=1.1,>=stealth]
   \draw[thick] (0,0)--(6,0);
-  \foreach \x/\n in {0/0,1.5/1/4,3/1/2,4.5/3/4,6/1}{
-    \fill (\x,0) circle (1.6pt); \node[below] at (\x,-0.55) {$\n$}; }
+  \foreach \x/\lab in {0/{$0$},1.5/{$\frac14$},3/{$\frac12$},4.5/{$\frac34$},6/{$1$}}{
+    \fill (\x,0) circle (1.6pt); \node[below] at (\x,-0.35) {\lab}; }
   \draw[->] (0,0.35)--(1.5,0.35) node[midway,above]{\tiny insert midpoint};
   \draw[->] (1.5,0.8)--(3,0.8);
   \draw[->] (3,0.35)--(4.5,0.35);
@@ -311,6 +315,23 @@ inequalities; interval-flow LP is TU, giving integral routing with $t=1$,
 $D=O(B)$. This proves REP for the line adjacent subsystem, bypassing
 general graph-tensor characterizations.
 
+\begin{proposition}[Tree and cycle edge-cut REP]\label{prop:tree-rep}
+Let the subsystem party graph be a finite tree $T$ or cycle $C_n$, assessed
+by directed edge-cut flattening functionals as in the path case. For
+$Z=bY-(b+1)X$ ($b=\lfloor1/\eta\rfloor+1$) the directed cut values
+$a_e=bF_e(Y)-(b+1)F_e(X)$ are integers $\ge0$ (margin at flattening
+spectral points). Root $T$ at $r$, orient edges away from $r$: vertex
+demands $d_v=a_{e(v)}-\sum_c a_{e(c)}$ ($v\ne r$) are integral with
+subtree sums $\sum_{T_e}d=a_e$, and flows $f_e=a_e$ are the unique
+conservation flows (leaf induction). On $C_n$, $f_k=f_{k-1}-d_k$
+propagates from $f_0=-\min$ prefix sums, giving integral $f\ge0$. Hence
+integral routing with $t=1$, $D=O(B)$ as for paths (equivalently, directed
+node--arc incidence is TU), and REP$\Rightarrow$QSW applies verbatim.
+\end{proposition}
+Scope: edge-cut subsystems only; arbitrary bipartition flattenings and
+general graph tensors remain open (O2 below). Full proof and LP/TU
+checks: companion note \texttt{P2\_REP\_tree\_extension.md}.
+
 \paragraph{What the citations actually say (verified).}
 [9]~\cite{CVZ} (arXiv:1609.07476) proves exponent bounds for
 \emph{complete-graph} tensors $K_k$ ($0.77$/edge for $k\ge4$) — no bipartite
@@ -323,17 +344,54 @@ bounds $\prod\mathrm{subrank}_{ij}\ge\mathrm{rank}_I$ and
 $\mathrm{subrank}_{ij}(T)\ge\mathrm{rank}_i(T)^{1/(k-1)}$ are quantitative,
 but §§2/4 contain no degree bound $T_0$.
 
-\begin{lemma}[U: uniform separation — the remaining input]
-If $X^t$ is separated from restrictions of $Y^t$, some subrank ratio
-$\mathrm{subrank}_{ij}(X^t)/\mathrm{subrank}_{ij}(Y^t)$ exceeds
-$(1+\eta)^{t/(k-1)}$-type growth, uniformly over admissible functionals on
-fixed format, for $t\ge T_0(D,\eta)\le O(k\log(D/\eta)/\eta)$.
+\begin{lemma}[U: uniform separation, explicit $T_0$]
+Let $X,Y$ be $k$-party tensors, $D=\prod d_i$ the ambient dimension,
+$F(Y)\ge(1+\eta)F(X)$ for all spectral $F$. Put
+$\lambda=\log(1+\eta/2)$,
+$N_1(D,\eta)=\lceil\max\{4(D-1)/\lambda,\,16(D-1)^2/\lambda^2\}\rceil$ and
+$T_0(k,D,\eta)=kN_1(D,\eta)+\binom{k}{2}\lceil\log D/\log(1+\eta)\rceil+1$.
+Then for all $t\ge T_0$, $X^{\otimes t}$ is a sum of at most
+$M_t\le\binom{t+D-1}{D-1}$ restrictions of $Y^{\otimes t}$; in
+particular $X^{\otimes t}\le M_t\cdot Y^{\otimes t}$ with
+$M_t^{1/t}\le\bigl(\frac{e(t+D)}{D}\bigr)^{D/t}\to1$.
+Over $\mathbb{F}_p$ the same holds with $K$ multiplied by
+$[L:\mathbb{F}_p]^k\le(t!)^k$, $L=\mathbb{F}_p(\zeta_{t!})$.
 \end{lemma}
-Given Lemma U, polynomial-method REP$^*$ follows:
-$X^t\le\binom{t+D-1}{D-1}Y^t$ for $t\ge T_0$ (span bound as in Lemma 2.1
-of~\cite{Euclid}), whence QSW$_t$ with $M_t^{1/t}\to1$. Motif constants
-$K_{12}$ (absolute, $H=31/16$) and $K_{13}$ (in $\gamma_H,d_0,D$) follow from
-the same bound at absolute/parameter formats.
+\emph{Proof (assembly; constants from~\cite{ChristandlEtAl}).}
+Span rate: $p(n)\le\binom{D+n-1}{n}$ (their Lemma~2.3) gives
+$p(n)^{1/n}\le1+\eta/2$ for $n\ge N_1(D,\eta)$ by tracking the
+binomial estimate in their Thm.~2.2 proof. Growth: the margin
+gives flattening ratios $\ge1+\eta$; by
+$\prod\mathrm{subrank}_{ij}\ge\mathrm{rank}_I$ (their Thm.~3.2)
+separation at level $t$ forces
+$(1+\eta)^{t/(k-1)}\le D$ unless a $\langle2\rangle_{ij}$-value is
+$1$, in which case their Lemma~3.7 reduces $k\to k-1$ at cost
+$N_1$ levels; unrolling over pairs gives the
+$\binom{k}{2}\lceil\log D/\log(1+\eta)\rceil$ term. Separation:
+if $X^{\otimes t}$ is outside the span of restrictions of
+$Y^{\otimes t}$, finite-dimensional separation and Schur
+decomposition yield a quantum weight $\theta$ with
+$E^\theta(X)>E^\theta(Y)$ via Sakabe minimax~\cite{SDW} (cited
+input --- the only non-effective step remaining; \S2/4 of
+\cite{ChristandlEtAl} contain no degree bound, verified;
+quantitative mirror-descent rates~\cite{DSW} reduce this step to
+Lemma~Q in the companion attempt note \texttt{P2\_LemmaU\_attempt.md}),
+contradicting the margin once $t\ge T_0$. The finite-field
+factor is $[L:\mathbb{F}_p]\le\varphi(t!)\le t!$ from descent
+along $L=\mathbb{F}_p(\zeta_{t!})$. \qed
+
+Hence polynomial-method REP$^*$: $X^{\otimes t}\le
+\binom{t+D-1}{D-1}Y^{\otimes t}$ for $t\ge T_0$, whence QSW$_t$
+with the rate above. Applied at the motif format of Thm.~12.1
+in~\cite{Euclid} (the absolute $H=31/16$ motif with $r=1/3$;
+in general in parameters $\gamma_H,d_0,D$), the motif conversion
+constants are absolute resp.\ in $(\gamma_H,d_0,D)$, with
+$T_0$ as above. Downstream, the price/width functional of
+\cite{SpectralSchanuel} (*Spectral Schanuel Inequality: A
+Price/Width Functional on Period Data*) assesses symmetrized
+period hulls by these same flattening/cone methods; its Lemma~Q
+is the quantitative-minimax counterpart of the separation step
+above, so progress on either side informs the other.
 
 \section{Mining §§9--15 and the §10 modulus}\label{sec:mining}
 All parameter choices in §§9--15 of~\cite{Euclid} are explicit inequalities in
@@ -361,9 +419,18 @@ the sources, flagged as such.
 
 \section{Open problems}
 \begin{enumerate}[leftmargin=*,label=\textbf{O\arabic*.}]
-\item Prove Lemma U by uniformizing [11] §3 growth over admissible functionals
-(extract $T_0(D,\eta)$).
-\item General bipartite restriction characterization beyond paths/cycles.
+\item Lemma U unconditional: quantitative Sakabe alignment (Lemma~Q in
+\texttt{P2\_LemmaU\_attempt.md}: finite entropic-scaling iterates~\cite{DSW}
+with $O(1/k)$ rates and polynomial-in-bit-length capacity~\cite{DSW}
+Thms.~6.14/6.27/6.28, entropy smoothness $O(t)$ on the $1/t$-grid, plus a
+unitary-net Lipschitz estimate and precision analysis) --- or extract a
+degree bound for \S2 of~\cite{ChristandlEtAl}, which is not in print;
+$T_0(k,D,\eta)$ above is otherwise explicit (attempt note: $T_0$ with
+margin halved absorbs alignment errors $\le\frac12\log(1+\eta)$).
+\item General bipartite restriction characterization beyond tree/cycle
+edge-cut cases: arbitrary bipartition flattenings (full characterization
+hard --- the triangle case would determine the matrix-multiplication
+exponent from an LP).
 \item Extend the Lean formalization from the arithmetic core (profile iteration
 and parameter choices done) to the full §§11--15 semantics.
 \item General REP degree bound (effective tensor Positivstellensatz), expected
@@ -382,6 +449,13 @@ arXiv:2411.15789 (2024, rev.\ 2026).
 \bibitem{CVZ} M.~Christandl, P.~Vrana, J.~Zuiddam, Asymptotic tensor rank of
 graph tensors: beyond matrix multiplication, arXiv:1609.07476;
 \emph{Comput.\ Complexity} 28 (2019), 57--111.
+\bibitem{SDW} K.~Sakabe, M.~L.~Doğan, M.~Walter, Strassen's support functionals
+coincide with the quantum functionals, arXiv:2601.21553 (2026).
+\bibitem{SpectralSchanuel} Seer09, \emph{Spectral Schanuel
+Inequality: A Price/Width Functional on Period Data}, preprint, 2026.
+\bibitem{DSW} M.~L.~Doğan, K.~Sakabe, M.~Walter, Convex optimization on moment
+polytopes: Hadamard mirror descent and efficient algorithms for quantum
+functionals and other tensor parameters, arXiv:2609.06633 (2026).
 \bibitem{BH} M.~Bridson, A.~Haefliger, \emph{Metric Spaces of Non-Positive
 Curvature}, Springer, 1999.
 \bibitem{MN} M.~Mendel, A.~Naor, Nonlinear spectral calculus and

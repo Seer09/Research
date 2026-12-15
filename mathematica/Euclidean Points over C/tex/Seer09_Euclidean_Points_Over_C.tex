@@ -183,7 +183,7 @@ uniquely determined by matrix-multiplication values; Euclidean points
 same values on all $\langle a,b,c\rangle$ (tensor-product identity), hence coincide.
 \end{proof}
 
-\section{The $W$ tensor separator criterion}
+\section{The \texorpdfstring{$W$}{W} tensor separator criterion}
 Parity tensor $P_2$ is useless: Hadamard transforms on all parties diagonalize
 it to $\Delta_{123}(2)$ (character orthogonality), so $F(P_2)=2$ always.
 For $W=e_1e_0e_0+e_0e_1e_0+e_0e_0e_1$ (tight):
@@ -209,12 +209,18 @@ $\mathrm{Var}=O(1/N)$; sub-Gaussian concentration plus an
 $\exp(O(d^2\log(1/\eps)))$-net over unitary frames (fixed format $d$)
 upgrades finite-family concentration to uniform convergence to the same
 minimax. The one cited input is Sakabe et al.'s minimax identification
-(Lemma M1, proved in our notes modulo that cited theorem): volumetric
-unitary nets $(3\sqrt d/\eps)^{2d^2}$, entropy continuity
-$O(\delta\log(d/\delta))$ by coupling, and sub-Gaussian upgrade of
-Thm 6.1's variance bound give the explicit dimension threshold
+(Lemma M1, proved in our notes modulo that cited theorem). Here
+$d=\sum_i d_i$ is the format size, $B_x=\sum_i(\log_2 d_i)\|x_i\|$
+is the Lipschitz constant of Thm.~6.1 at the site tuple $x$, and
+$\eta>0$ is the net mesh chosen so that the entropy-continuity
+modulus $\omega$ of marginals satisfies $\omega(\eta)\le\eps/2$;
+volumetric unitary $\eta$-nets have cardinality
+$\le(3\sqrt d/\eta)^{2d^2}$, entropy continuity
+$O(\delta\log(d/\delta))$ holds by coupling, and the sub-Gaussian
+upgrade of Thm.~6.1's variance bound gives the explicit dimension threshold
 $N_0=\frac{8B_x^2}{\eps^2}\bigl(2d^2\log(3\sqrt d/\eta)+\log(2/\delta)\bigr)$
-for uniform convergence to the minimax value.
+for uniform convergence to the minimax value at failure probability
+$\delta$.
 \end{proof}
 
 \section{Extremality and density}
@@ -233,8 +239,13 @@ Hence density of either in the other $\iff$ Lemma~M; disjointness is false
 
 \paragraph{Net form of Lemma~M.} The identification
 $H_\infty(T;y)/W=\rho^\theta(T)$ behind Lemma~M is uniformity over
-Gaussian frames. Volumetric $\eps$-nets in $U(d)$ have cardinality
-$\le(3\sqrt d/\eps)^{2d^2}$; entropy of marginals is continuous
+Gaussian frames. Fix a format $T$ of dimensions $(d_1,d_2,d_3)$ and a
+site tuple $x=(x_1,x_2,x_3)$, and set $d=\sum_i d_i$,
+$B_x=\sum_i(\log_2 d_i)\|x_i\|$. Choose the net
+mesh $\eta>0$ so that the entropy-continuity modulus $\omega$ of
+marginals satisfies $\omega(\eta)\le\eps/2$. Volumetric unitary
+$\eta$-nets in $U(d)$ (Frobenius metric) have cardinality
+$\le(3\sqrt d/\eta)^{2d^2}$; entropy of marginals is continuous
 under coupling, $|H(P)-H(Q)|\le h(\tau)+\tau\log(S-1)$ at total
 variation $\tau$; and the sub-Gaussian upgrade of the variance
 bound in Thm.~6.1 of~\cite{Euclid} then gives uniformity for
@@ -262,7 +273,7 @@ Full $\mathrm{Sym}^d$ spanning for $\{\langle n,n,n\rangle\}$ (Schanuel \S3.3
 analogue~\cite{Schanuel}) is equivalent to $\omega>2$ plus a Kummer-type computation for the
 family; we formulate it precisely in the notes and do not claim it.
 
-\section{General $|J|$: square separation}\label{sec:general}
+\section{General \texorpdfstring{$|J|$}{|J|}: square separation}\label{sec:general}
 Singleton quantum/support (Botero et al.~\cite{Botero}: spectral for all
 orders): $u_{ij}=\theta_i+\theta_j$ ($S_k$). Euclidean ($E_k$):
 $u_{ij}=\ell_{ij}/W(\text{sites})$.
@@ -289,12 +300,12 @@ see Figure~\ref{fig:square}).
 \node[font=\small] at (1.95,1.9) {$2$};
 \node[font=\small] at (1.95,-1.9) {$3$};
 \node[font=\small] at (-1.95,-1.9) {$4$};
-\node[font=\small] at (0,1.85) {$u=\tfrac12$};
-\node[font=\small] at (0,-1.95) {$u=\tfrac12$};
-\node[font=\small] at (-1.95,0) {$u=\tfrac12$};
-\node[font=\small] at (1.95,0) {$u=\tfrac12$};
-\node[font=\small] at (0.62,-0.55) {$u=\frac{\sqrt2}{2}$};
-\node[font=\small] at (-0.62,0.55) {$u=\frac{\sqrt2}{2}$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0,1.92) {$u=\tfrac12$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0,-2.02) {$u=\tfrac12$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-2.25,0) {$u=\tfrac12$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (2.25,0) {$u=\tfrac12$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (0.78,-0.32) {$u=\frac{\sqrt2}{2}$};
+\node[font=\small,fill=white,inner sep=1.5pt] at (-0.34,-0.78) {$u=\frac{\sqrt2}{2}$};
 \end{tikzpicture}
 \caption{The square Euclidean configuration (sites $(\pm1,\pm1)$,
 side $2$): adjacent wires $u=\ell/W_4=\tfrac12$, diagonals
@@ -393,11 +404,14 @@ improve the ratio $2/3$ is open (our notes, WP6k). For triples the
 subset inequalities are equalities (border rank of
 $\langle2,2,2\rangle$ is $4$), and Euclidean points always have
 $\sum x_{ij}\ge3$ by direction averaging, so $\sigma_4<3$ would
-require non-Euclidean points. Border degeneration to
-$\Delta(8)$ is likewise impossible in edge and edge-wise
-transformed bases (weighted simultaneous-relabeling averaging),
-and in all tested random Clifford bases (uniform-marginal
-certificates; WP6l). These conditions are not sufficient in general:
+require non-Euclidean points; indeed every quantum point has
+$\sum x_{ij}=3$ (uniform $K_4$ marginals cap each party entropy
+at $3$; WP7), so $\sigma_4<3$ needs a non-Euclidean, non-quantum
+point. Border degeneration to $\Delta(8)$ is likewise impossible
+in edge and edge-wise transformed bases (weighted
+simultaneous-relabeling averaging), and in all tested random
+Clifford/Givens-circuit bases (uniform-marginal certificates;
+WP6l/WP7). These conditions are not sufficient in general:
 the $W$ tensor on a triple containing the distinguished pair has
 $\widetilde{CR}_{1,2}(W)=2$ (pencil
 $\begin{pmatrix}z_1&z_0\\z_0&0\end{pmatrix}$, powers via the
@@ -456,7 +470,13 @@ is proved from finite-dimensional separation and Schur decomposition
 modulo the cited moment-polytope characterization~\cite{CVZ} Thm.~3.29 and
 Sakabe minimax~\cite{SDW}; [11]'s §§2/4 themselves contain no degree bound
 (verified), so $T_0$ above is the uniformization extraction from their
-quantitative span and growth steps.
+quantitative span and growth steps. The same $T_0$ assembly is developed
+in \cite{ArithFlats} (*Arithmetic Spectral Flats and Effective Cube
+Exclusion*), which also supplies the tree/cycle edge-cut REP cases used
+as background here; the parallel price/width reading of period data is
+\cite{SpectralSchanuel} (*Spectral Schanuel Inequality: A Price/Width
+Functional on Period Data*), whose inradius-versus-average-width
+distinction mirrors Lemma~M's minimax identification.
 
 \paragraph{Assembly of $T_0$.} The three terms in $T_0$ are the
 three costs of the extraction. (i) $kN_1(D,\eta)$: by
@@ -508,5 +528,9 @@ asymptotic spectrum of tensors, arXiv:1709.07851; \emph{JAMS} 36 (2023).
 coincide with the quantum functionals, arXiv:2601.21553 (2026).
 \bibitem{ChristandlEtAl} M.~Christandl et al., Asymptotic tensor rank is
 characterized by polynomials, arXiv:2411.15789 (2024, rev.\ 2026).
+\bibitem{ArithFlats} Seer09, \emph{Arithmetic Spectral Flats and
+Effective Cube Exclusion}, preprint, 2026.
+\bibitem{SpectralSchanuel} Seer09, \emph{Spectral Schanuel
+Inequality: A Price/Width Functional on Period Data}, preprint, 2026.
 \end{thebibliography}
 \end{document}
