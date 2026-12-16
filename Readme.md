@@ -22,13 +22,13 @@ in diffferent REPOs with proper methods of duplications and depthness.
 
 ## List:
 
-**1.**
-**2.**
-**3.**
+**1. Spectral Schanuel Inequality**
+**2. Arithmetic Spectral Flats and Effective Cube Exclusion**
+**3. Euclidean Points over C**
 
 
 Give a star and Let's have some fun in understanding more and more.
 Knowledge should always be free.
+Learning fragments of truth.
 Follow everywhere.
-
 @Seer09
