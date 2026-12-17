@@ -31,9 +31,10 @@ in diffferent REPOs with proper methods of duplications and depthness.
 
 
 ##
-Give a star and Let's have some fun in understanding more and more. 
-Knowledge should always be free. 
-Learning fragments of truth. 
+Let's have some fun learning about fragments of truth.
+
+Knowledge should always be free.
+
 Follow everywhere.
 
 @Seer09
