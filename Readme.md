@@ -22,12 +22,21 @@ in diffferent REPOs with proper methods of duplications and depthness.
 
 ## List:
 
+**Mathematica:**
+
 **1. Spectral Schanuel Inequality**
 
 **2. Arithmetic Spectral Flats and Effective Cube Exclusion**
 
 **3. Euclidean Points over C**
 
+
+
+**Physica:**
+
+
+
+**A.I.:**
 
 
 ##
