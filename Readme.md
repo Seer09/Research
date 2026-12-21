@@ -25,6 +25,7 @@ in diffferent REPOs with proper methods of duplications and depthness.
 **Mathematica:**
 
 **1. Spectral Schanuel Inequality**
+
 Article: https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequality
 
 **2. Arithmetic Spectral Flats and Effective Cube Exclusion**
