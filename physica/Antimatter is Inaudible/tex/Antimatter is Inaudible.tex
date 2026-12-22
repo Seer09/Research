@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[colorlinks=true]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{Antimatter Is Inaudible\\
+\large Phase-blindness of spectra, intensities and EGT prices ---
+and the phase-only observables that hear it, in a truncated field toy}
+\author{Seer09}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\emph{Thesis: antimatter is inaudible to spectra and prices; only
+phase hears it.} Particle and antiparticle modes $e^{\pm2\pi ikx}$
+share $|k|$, dispersion, intensities, ranks and EGT prices, and
+differ only in phase data — so every phase-blind functional
+quotients antimatter out, while every phase-sensitive observable
+sees it (Table~\ref{tab:dichotomy}, Fig.~\ref{fig:main}).
+Classically: interference fringes shift exactly with relative
+phase ($\theta/(4\pi k)$), charge is winding number, and Dirac
+zitterbewegung trembles only when both energy branches are
+populated (amplitude $\propto2ab/(a^2+b^2)$, silent at $b=0$).
+At the price level, local phase flips are absorbed by diagonal
+unitaries, so EGT prices are phase-blind in every system and the
+canonical system is conjugation-invariant. In a truncated Fock
+toy: vacuum fluctuations, pair states, superselection, a proved
+classification of which polynomial observables hear which relative
+phases, momentum fringes of exact amplitude $1/(2\sqrt2)$,
+local-quartic dynamics with finite renormalised observables, a
+CPT antiunitary derived from the toy axioms, Dirac Pauli blocking and pair
+creation $2\pi/\sqrt2$, full driven pair transfer at bare
+resonance $\Omega=2\sqrt2$, and normal-ordered observables that
+are cutoff-independent (renormalised quartic element exactly
+$1/4$) while bare vacuum quantities diverge ($G_N(0)\sim\ln N$).
+All statements are toy-model statements (free truncated fields,
+external coupling and quartic matrix elements/dynamics in
+truncation); the full
+CPT theorem's locality/Lorentz/spin--statistics inputs are not
+derived.
+\end{abstract}
+
+\noindent\textbf{Keywords:} antimatter inaudible; phase-blindness;
+spectral lines; charge quantization; zitterbewegung; EGT price;
+conjugation; renormalisation; truncated Fock space.
+
+\section{Introduction}
+
+The companion spectral-lines programme found that shell intensities
+$I_m=\sum_{|k|^2=m}|\hat\phi_k|^2$ on $\T^2$ determine spike widths
+but are blind to sign and translation: phases are exactly the data
+intensities discard \cite{Seer09-SL}. This paper takes the
+consequence seriously as a definition candidate:
+\emph{antimatter is the phase-flipped copy of matter} — same $|k|$,
+same dispersion $\omega=\sqrt{|k|^2+m^2}$, opposite phase. Our
+thesis, made precise in Table~\ref{tab:dichotomy}:
+\emph{antimatter is inaudible to spectra, intensities and prices;
+only phase hears it.} We test what can and cannot hear that phase
+across four layers: classical interference, charge-as-winding,
+Dirac zitterbewegung, EGT prices \cite{EGT,ATG,Seer09-H}, and
+truncated field operators.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\toprule
+\textbf{Phase-blind} (invariant under $k\to-k$ / diagonal unitaries) &
+\textbf{Phase-sensitive} (sees the antiparticle sector)\\
+\midrule
+Eigenvalues and dispersion $\omega=\sqrt{k^2+m^2}$; KK shell masses &
+Interference fringes: node shift $\theta/(4\pi k)$ (Fig.~\ref{fig:main}a)\\
+Shell intensities $I_m$; flattening ranks &
+Charge-as-winding; superposition fringes, amplitude $1/(2\sqrt2)$\\
+EGT prices in every system; conjugation-invariance of the canonical system &
+Zitterbewegung $\propto2ab/(a^2+b^2)$; pair-sector interference\\
+Bare vacuum sums: $G_N(0)\sim\ln N$, $E_0\sim N^2$ (cutoff artefacts) &
+Normal-ordered observables: cutoff-independent (quartic $=1/4$; Fig.~\ref{fig:main}c)\\
+\bottomrule
+\end{tabular}
+\caption{The dichotomy spine of this paper. Left: functionals that
+quotient out phase, hence cannot distinguish particle from
+antiparticle. Right: observables that live exactly in the phase
+data. Every entry is proved or computed in the toy models below;
+labels (proved/computed/toy-model) are given in the text.}
+\label{tab:dichotomy}
+\end{table}
+
+Contributions: (i) exact fringe node shifts and phase-independent
+charge expectation in two-mode superpositions; (ii) a
+Kaluza--Klein charge tower on $\T^2$ with automatic
+particle/antiparticle degeneracy; (iii) zitterbewegung controls
+($b=0$ silence, $2ab/(a^2+b^2)$ amplitude scaling, drift cancellation
+at $b=a$, $\omega_{\rm peak}\to2E(k_0)$); (iv) EGT phase/conjugation
+invariance with $\zeta_{\rm unif}(W)=1.8899$ reproduced;
+(v) a truncated-Fock operator toy (vacuum fluctuations, pairs,
+superselection, momentum fringes, CPT swap) and a Dirac spinor toy
+(Pauli blocking, pair creation $2\pi/\sqrt2$), plus driven
+two-level pair-creation dynamics (full transfer at bare resonance,
+perturbative/exact agreement at weak coupling); (vi) the
+dichotomy of Table~\ref{tab:dichotomy} and its main figure
+(Fig.~\ref{fig:main}), including cutoff-independent
+normal-ordered observables versus divergent bare quantities.
+
+Statements are labelled \emph{proved}, \emph{computed}, or
+\emph{toy-model}. No QFT claim (interactions beyond external
+coupling and averaged-quartic matrix elements, spin--statistics,
+the full CPT theorem) is made beyond the finite truncations and
+toy axioms stated.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fringe_resonance_renorm.pdf}
+\caption{main figure (computed; \texttt{computations/antimatter\_dichotomy\_figure.py}).
+(a) Two-mode interference intensity $|f_\theta(x)|^2$, $k=3$: nodes
+shift by $\theta/(4\pi k)$ with relative phase. (b) Driven pair
+creation at $g=0.2$: full transfer $P_{\rm pair}\to1$ at bare
+resonance $\Omega=2\sqrt2$, suppressed when detuned to the
+diagonally shifted frequency. (c) Renormalisation: bare coincident
+value $G_N(0)\sim\ln N$ diverges with mode cutoff $N$, while the
+normal-ordered quartic element stays at $1/4$.}
+\label{fig:main}
+\end{figure}
+
+\section{Classical spectral toy}
+
+\subsection{Interference and charge-as-winding}
+For $f_\theta(x)=e^{2\pi ikx}+e^{i\theta}e^{-2\pi ikx}$,
+$|f_\theta|^2=2+2\cos(4\pi kx-\theta)$: nodes at
+$x=\theta/(4\pi k)+j/(2k)$ (computed $k=3$: first nodes
+$0.0834,0.125,0.1667$ for $\theta=0,\pi/2,\pi$). Each mode alone has
+unit intensity — phase is invisible without a reference.
+
+Charge as winding: on $S^1$, $-i\partial_\theta e^{in\theta}=ne^{in\theta}$,
+$n\in\Z$. For $\psi=(e^{2i\theta}+e^{i\phi}e^{-3i\theta})/\sqrt2$,
+$\langle Q\rangle=-1/2$ for all $\phi$ (FFT derivative), while the
+intensity fringe moves with $\phi$. On $\T^2$ the Kaluza--Klein tower
+has masses $2\pi\sqrt{m}$ on shells $m=n_1^2+n_2^2$ and charges
+$Q=n_1$; every shell is charge-symmetric ($k\leftrightarrow-k$ pairs:
+same mass, opposite charge), degeneracies $r_2(m)$
+(Table~\ref{tab:kk} excerpt). Wavepacket overlap (classical proxy
+for pair annihilation): $\int p^*a\,dx/\int|p|^2dx=e^{-2w^2k_0^2}$,
+numeric $=$ formula to $10^{-4}$.
+
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{cclc}
+\toprule
+$m$ & mass $2\pi\sqrt m$ & degeneracy $r_2(m)$ & charges\\
+\midrule
+0&0&1&$0$\\
+1&6.283&4&$-1,0,0,1$\\
+2&8.886&4&$-1,-1,1,1$\\
+5&14.050&8&$-2,-2,-1,-1,1,1,2,2$\\
+9&18.850&4&$-3,0,0,3$\\
+25&31.416&12&$-5,-4,-4,-3,-3,0,0,3,3,4,4,5$\\
+\bottomrule
+\end{tabular}
+\caption{KK tower shells ($L=1$): particle/antiparticle degeneracy
+is automatic from Fourier integrality.}
+\label{tab:kk}
+\end{table}
+
+\subsection{Zitterbewegung}
+Free Dirac wavepacket ($m=1$, $\sigma_k=0.5$) mixing positive/negative
+energy branches \cite{PS}: $\langle x\rangle(t)$ from $\int\Psi^\dagger i\partial_k\Psi\,dk$.
+Controls are exact: $b=0$ (positive branch only) gives detrended std
+$0.0001$ (pure drift $0.8871$); amplitude scales as $2ab/(a^2+b^2)$
+(std $0.0139/0.0237/0.0252$ at $b/a=0.3/0.7/1.0$, common factor $0.0252$);
+drift cancels at $b/a=1$ ($-0.0010$); peak frequency
+$4.159/8.077/2.129$ at $k_0=2/4/0.5$ vs $2E(k_0)=4.472/8.246/2.236$ —
+approaching $2E$ from below as $k_0/\sigma_k$ grows. Trembling is
+particle--antiparticle branch interference, nothing else.
+
+\section{EGT prices hear no phase}
+
+\begin{proposition}[phase/conjugation invariance; proved given EGT axioms]
+\label{prop:phase}
+Let $F$ be any spectral point over $\mathbb{C}$. Diagonal phase flips
+$U_j=\mathrm{diag}(1,e^{i\phi_j})$ per party are invertible local maps,
+so $F((\otimes U_j)T)=F(T)$: phase-flipped tensors have equal prices
+in every EGT system. Conjugation $T\mapsto\bar T$ induces an involution
+$F\mapsto\bar F$ on spectral points; the canonical EGT system
+(built from real distances/ranks/Gaussian comparisons, EGT \S\S5--6)
+is conjugation-invariant.
+\end{proposition}
+
+Numerics: $\rho_{\rm unif}=\max_{x+y+z=1}\tfrac13\sum h(x_j)=0.918295$
+at $(\tfrac13,\tfrac13,\tfrac13)$, $\zeta_{\rm unif}(W)=1.8899$,
+conditional $H(W)=\tfrac32\rho=1.377443$ (holography paper
+\cite{Seer09-H}); supports of $W_\phi,\overline{W_\phi}$ identical to
+$W$; flattening ranks invariant under conjugation/phases for generic,
+$W$ and GHZ tensors (support/quantum functionals depend only on
+singular-value and support data \cite{VC,SDW}). Caveat: conjugation is conjugate-linear, an
+involution on the set of systems rather than a local map inside one;
+whether $\bar F\neq F$ occurs for non-canonical systems is the
+remaining classification reading item (\S\ref{sec:discussion}).
+
+\section{Operator toy: scalar Fock space}
+
+Complex scalar on $S^1$, modes $n\in\{-1,0,1\}$, $m=1$,
+$\hat\phi(\theta)=\sum_n(\hat a_ne^{in\theta}+\hat b_n^\dagger e^{-in\theta})/\sqrt{2\omega_n}$,
+occupation truncated at $2$ (729-dim; states used have occupation
+$\le1$ initially). Charge spectrum symmetric ($Q\in[-6,6]$, 141 states
+at $Q=0$ in truncation).
+
+Vacuum fluctuations are the first genuinely quantum datum:
+$\langle0|\hat\phi(\theta)\hat\phi^\dagger(0)|0\rangle
+=\sum_n\cos(n\theta)/(2\omega_n)$ ($1.2071$ at $\theta=0$ to
+$-0.2071$ at $\theta=\pi$, analytic match), while
+$\langle0|\hat\phi\hat\phi|0\rangle\equiv0$ by charge conservation —
+the classical toy's zero field is not the operator vacuum.
+Pair state $\hat a_1^\dagger\hat b_{-1}^\dagger|0\rangle$:
+$Q=P=0$, $E=2\sqrt2+\sum_n\omega_n$ (zero-point included) exact.
+Superselection: $(|a_1\rangle+e^{i\phi}|b_1\rangle)/\sqrt2$ has
+$\langle\hat\phi\rangle\equiv0$ and $\theta$-independent
+$\langle\hat\phi^\dagger\hat\phi\rangle=1.561$; pair+vacuum
+superposition shows relative phase in the neutral observable value
+($1.914$ at $\phi=0$ vs $1.561$ at $\pi/2$); momentum superposition
+$(|a_1\rangle+e^{i\phi}|a_{-1}\rangle)/\sqrt2$ shows true fringes
+$1.207\leftrightarrow1.914$, amplitude $1/(2\sqrt2)$ exact, shifted by $\phi$.
+
+\begin{proposition}[which polynomial observables hear phase]
+\label{prop:classify}
+Let $M_{p,q}=(\hat\phi^\dagger)^q\hat\phi^p$ at a point
+($\Delta Q=q-p$ under $[\hat Q,\hat\phi]=-\hat\phi$). Then:
+(i) $\langle\psi|M_{p,q}|\psi\rangle=0$ for charge-definite $\psi$
+unless $p=q$;
+(ii) any function of the mode number operators (in particular
+$\hat H,\hat Q,\hat P$, intensities) is diagonal in the occupation
+basis, hence blind to every relative phase;
+(iii) neutral monomials ($p=q$) hear exactly the relative phase
+between same-charge configurations connected by exchanging quanta
+between modes;
+(iv) charged monomials hear only coherences between charge sectors
+differing by $|q-p|$ — coherences superselection excludes
+physically. Proof: (i) is $U(1)$ charge selection;
+(ii)--(iv) follow since a per-mode phase unitary multiplies
+$\langle m|O|n\rangle$ by the phase difference of configurations
+$m,n$, which vanishes identically iff $O$ is diagonal, and is a
+nontrivial character of the relative phase iff $O$ connects
+$m\ne n$. Verified in truncation (\texttt{spike\_classify.py},
+$\theta=0.7$): sensitivities $|\langle O\rangle_{\phi=0}-
+\langle O\rangle_{\phi=\pi/2}|$ are $0$ for $\hat N_{a_1}$ on all
+five probe superpositions; $\hat\phi^\dagger\hat\phi$ gives
+$0.2883$ (momentum), $0.3536$ (pair+vacuum), $0$ (charge-coherence
+probes); $\hat\phi$ gives $0.4204$ only on the $\Delta Q{=}1$
+coherence probe; $\hat\phi^2$ gives $0.3536$ only on the
+$\Delta Q{=}2$ probe.
+\end{proposition}
+
+CPT swap $\hat a_n\leftrightarrow\hat b_{-n}$: $\hat Q\to-\hat Q$,
+$\hat H$ invariant, $|0\rangle$ invariant (exact); antiunitary
+completion $\Theta=PK$ gives $\Theta\hat\phi(\theta)\Theta^{-1}
+=\hat\phi(\theta)^\dagger$ exactly in truncation. Within the toy
+axioms (mode algebra, equal $a/b$ dispersion, locality
+$\langle0|[\hat\phi(0),\hat\pi(\theta)]|0\rangle=i(1+2\cos\theta)$
+verified, vacuum invariance) this $\Theta$ is derived as the unique
+(up to phase, by irreducibility of the mode algebra) antiunitary
+implementing that action; the full CPT theorem's
+locality/Lorentz/spin--statistics inputs are not derived here.
+Self-interaction $(\hat\phi^\dagger\hat\phi)^2$ (averaged):
+$\langle{\rm pair}|\bar O^2|0\rangle=1.1036=c_1(G_0+D_1)$ exact,
+with $c_1=1/(2\omega_1)$, $G_0=\sum_k1/(2\omega_k)$, $D_1$ the pair
+diagonal — beyond-first-order matrix elements in truncation. Its
+normal-ordered form is finite as the mode cutoff $N\to\infty$
+(see below): $\langle{\rm pair}|(\bar O-G_0)^2|0\rangle=2c_1^2=1/4$.
+
+Local quartic dynamics: for
+$\hat V_{\rm loc}=(2\pi)^{-1}\int(\hat\phi^\dagger\hat\phi)(\theta)^2d\theta$
+(computed by $\theta$-grid application, \texttt{spike\_quartic\_dyn.py}),
+$\langle0|\hat V_{\rm loc}|0\rangle=2.9142$,
+$\langle{\rm pair}|\hat V_{\rm loc}|0\rangle=1.7071$,
+$\langle{\rm pair}|\hat V_{\rm loc}|{\rm pair}\rangle=6.8284$.
+The transition element is purely contractions:
+$1.7071=4G_0c_1$ exactly, so the normal-ordered
+$:\hat V_{\rm loc}:$ has \emph{zero} single-pair element (it creates
+double pairs from $|0\rangle$) — a different operator from
+$\hat B_{\rm ren}^2$, whose element is $1/4$. Krylov evolution
+(dim.\ 48) under $\hat H_{\rm ren}+\lambda\hat V_{\rm loc}$,
+$\lambda=0.2$, from $|{\rm pair}\rangle$: $P_{\rm vac}\le0.025$,
+$P_{\rm pair}$ oscillates ($0.65\to0.006\to0.24$ at
+$t=5/20/30$), and $\langle\hat B_{\rm ren}\rangle$ stays finite
+($0.03$--$0.30$ vs free value $0.7071$): renormalised observables
+remain finite under local-quartic dynamics in truncation; the
+continuum limit is open (O2).
+
+Driving $\hat O_{\rm int}=\int\hat\phi^\dagger\hat\phi\,d\theta$:
+$\langle{\rm pair}|\hat O_{\rm int}|0\rangle=\pi/\sqrt2$,
+$\langle0|\hat O_{\rm int}|0\rangle=2\pi\sum_k1/(2\omega_k)$,
+scattering diagonal exact. Two-level driven dynamics
+($g=0.2$): bare resonance $\Omega=2\sqrt2$ gives full pair transfer
+($\max P_{\rm pair}=1.0000$ over $t\le300$); the diagonally-shifted
+frequency is detuned ($0.2006$) — diagonal driving is zero-mean and
+does not shift the resonance at leading order. At $g=0.02$,
+first-order ($0.031272$) vs exact ($0.030947$) at $t=50$ agree to 1\%.
+Continuum limit and renormalisation (analytic cutoff sums,
+$|n|\le N$): the bare coincident value diverges,
+$G_N(0)=\ln N+\mathrm{const}$ (slope $0.9996$ for $N=500\to5000$;
+$1.207\to9.212$), and the bare zero-point energy grows like $N^2$
+($E_0/N^2\to1.0002$), while off-coincident values converge
+($G_N(0.5)\to0.926$, $G_N(1)\to0.424$). Vacuum subtraction
+(normal ordering, $\hat B_{\rm ren}=\bar O-G_N(0)$) removes exactly
+the divergent piece: the renormalised pair density
+$\langle{\rm pair}|\hat B_{\rm ren}|{\rm pair}\rangle=1/\omega_1
+=0.707107$, the normal-ordered pair energy $2\omega_1$, and the
+renormalised quartic element $\langle{\rm pair}|\hat B_{\rm ren}^2|0\rangle
+=2c_1^2=0.250000$ are $N$-independent, whereas the bare quartic
+element $c_1(2G_N(0)+1/\omega_1)$ grows ($1.1036\to6.7641$ for
+$N=1\to5000$). This is the toy-level renormalisation statement:
+physical (difference/normal-ordered) observables are
+cutoff-independent; bare vacuum quantities are not.
+
+\section{Dirac toy: spinors and Pauli}
+
+$1{+}1$ Dirac field, modes $n\in\{-1,0,1\}$, fermionic oscillators
+(Jordan--Wigner, dim $64$ — exact within the mode set):
+$\hat\psi(\theta)=\sum_n[\hat a_nu_ne^{in\theta}
++\hat b_n^\dagger v_ne^{-in\theta}]$ with $u_n,v_n$ the $\pm E_n$
+eigenvectors of $H(n)=n\sigma_1+m\sigma_3$.
+Results (all exact): anticommutation; $v_{-n}=\sigma_1u_n$;
+particle/antiparticle/pair quantum numbers
+$(Q,P,E)=(+1,+1,\sqrt2)$, $(-1,+1,\sqrt2)$, $(0,0,2\sqrt2)$;
+Pauli blocking $\|\hat b_1^\dagger|\hat b_1\rangle\|=0$;
+pair creation through $\int\hat\psi^\dagger\hat\psi$:
+$\langle{\rm pair}|\int\hat\psi^\dagger\hat\psi|0\rangle
+=2\pi u_1^\dagger v_{-1}=2\pi/\sqrt2=4.4429$ (spinor overlap
+$u_1^\dagger v_{-1}=1/\sqrt2$); vacuum value $6\pi$.
+CPT swap: $\hat Q\to-\hat Q$, $\hat P\to-\hat P$, $\hat H$ invariant.
+
+Spin is thus compatible with the phase-blindness pattern: the
+antiparticle spinor $v_n$ is a *different vector* in the same
+two-dimensional space, and prices/ranks/intensities see only its
+norm data.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Across all layers the pattern is one theorem-shaped sentence
+(Table~\ref{tab:dichotomy}; Props.~\ref{prop:phase}
+and~\ref{prop:classify}):
+\emph{masses, intensities, ranks and prices are functions of
+$|k|$ and support data; antiparticles differ exactly in the phase
+data those functions quotient out} — and every phase-sensitive
+observable (fringes, charge expectation in superpositions,
+zitterbewegung, pair-sector interference, spinor overlaps) sees it.
+What survives positively: charge quantization as winding, exact
+deficit/interference budgets, a genuine pullback price (companion
+programme \cite{Seer09-SL}), and operator toys where the antiparticle
+is a bona fide creation operator.
+
+Open problems. (O1) The full CPT theorem from locality/Lorentz
+invariance and spin--statistics (the toy-axiom version is derived
+above: unique antiunitary implementing the swap given mode algebra,
+dispersion degeneracy and locality; those axioms themselves are
+verified, not derived from spacetime principles). (O2) Interacting
+continuum dynamics (in truncation: averaged quartic matrix
+elements with normal-ordered finite part $1/4$, local-quartic
+Krylov dynamics with finite renormalised observables, and the
+normal-ordered local quartic's vanishing single-pair element are
+computed above; backreaction and the interacting continuum limit,
+with truncation errors controlled as modes are added, remain
+open). A tabletop analogue (superconducting bosonic modes /
+SPDC photonics for the fringe and pair-resonance protocols;
+local quartic native only via Kerr nonlinearity) is assessed in
+companion notes (\texttt{notes/TABLETOP.md}) — an analog toy
+dictionary, not relativistic QFT. (O3) Conjugation action on EGT \S6 system
+classification: can $\bar F\neq F$ for non-canonical systems?
+(O4) Continuum interacting theory: normal-ordered toy observables
+are cutoff-independent as shown, but the local quartic
+renormalisation, continuum spinor normalisation, and any
+interacting continuum limit remain open.
+
+\section*{Appendix: reproducibility}
+\small\raggedright
+
+Scripts in \texttt{computations/} (logs in \texttt{notes/};
+Python 3.14, NumPy, SciPy for eigenvalue/ODE scripts), all runnable
+in order via \texttt{computations/run\_all.py}
+(\texttt{REPRODUCE.md}):
+\texttt{antimatter\_toy.py} (fringes, winding charge, classical
+zitterbewegung, ranks), \texttt{antimatter\_stageBC.py} (KK tower,
+overlaps, zitterbewegung controls), \texttt{antimatter\_stageD.py}
+($\zeta_{\rm unif}$, phase absorption),
+\texttt{spike\_qft\_toy.py} (scalar Fock toy, CPT swap),
+\texttt{spike\_interact.py} (interaction matrix elements),
+\texttt{spike\_dirac.py} (Dirac toy, Pauli, pair creation),
+\texttt{spike\_cpt.py} (antiunitary CPT, continuum sums),
+\texttt{spike\_resonance.py} (driven two-level dynamics),
+\texttt{spike\_cpt\_deriv.py} (locality commutator, averaged
+quartic matrix elements),
+\texttt{spike\_renorm.py} (cutoff dependence, normal ordering),
+\texttt{spike\_classify.py} (phase-hearing classification),
+\texttt{spike\_quartic\_dyn.py} (local quartic, Krylov dynamics),
+\texttt{spike\_o1\_inputs.py} (CPT-inputs audit),
+\texttt{spike\_o24\_continuum.py} (continuum combinatorics,
+spinor normalisation),
+\texttt{antimatter\_dichotomy\_figure.py} (Fig.~\ref{fig:main}).
+
+\begin{thebibliography}{99}
+
+\bibitem[EGT]{EGT}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of
+tensors}, preprint, 24 Nov 2026 (placed tensors, price = mean
+width, spectral points, Thm.~3.1 extension, Thm.~4.3 CAT(0)).
+
+\bibitem[ATG]{ATG}
+OpenAI, \emph{Arithmetic tensor geometry}, preprint, 9 Dec 2026
+(Gaussian cut formula Thm.~A.1).
+
+\bibitem[Seer09-H]{Seer09-H}
+Seer09, \emph{Price versus cut integral in Euclidean tensor
+geometry}, companion paper,
+\texttt{Holography-cut-integral-formula/} ($U\oplus V$ exact values,
+$W$-state support functionals $\zeta_\theta$).
+
+\bibitem[Seer09-SL]{Seer09-SL}
+Seer09, \emph{Spectral lines over Euclidean geometry:
+integer-lattice energy spikes, deformed prices, and toy gravity},
+companion paper, \texttt{SpectralLinesUniverse/} (Stage D
+audibility: intensities cannot hear sign/position).
+
+\bibitem[VC]{VC}
+Vrana, Christandl, arXiv:1310.3244 (support functionals;
+$\zeta_\theta(W)=2^{\rho_\theta}$).
+
+\bibitem[SDW]{SDW}
+Sakabe, Do\u{g}an, Walter, arXiv:2601.21553, 2026 (support
+functionals are quantum functionals).
+
+\bibitem[PS]{PS}
+M.~E.~Peskin and D.~V.~Schroeder, \emph{An Introduction to Quantum
+Field Theory}, Addison-Wesley, 1995 (mode expansions, Dirac
+spinors, zitterbewegung).
+
+\end{thebibliography}
+
+\end{document}

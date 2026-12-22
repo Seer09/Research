@@ -33,13 +33,9 @@ Article: https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequa
 **3. Euclidean Points over C**
 
 
-
-
-
 **Physica:**
 
-
-
+**1. Antimatter is inaudible**
 
 
 **A.I.:**

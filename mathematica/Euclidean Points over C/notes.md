@@ -1,4 +1,4 @@
-# Notes — Seer09, *Euclidean Points over ℂ: Spectral Classification, Subrank, and the σₖ Problem*
+# Notes — Euclidean Points over ℂ: Spectral Classification, Subrank, and the σₖ Problem
 
 ## What this paper is
 
@@ -52,66 +52,9 @@ included), and *Spectral Schanuel Inequality: A Price/Width Functional
 on Period Data* gives the parallel minimum-width reading of Lemma M's
 minimax.
 
-## What we did to solve it
-
-1. **Triangle classification:** outer polytope from triangle/price constraints;
-   Euclidean slice = bottom face; edge cases via uniqueness. Square point
-   tested against Alman minimizer/maximizer sets (outside all tested).
-2. **Lemmas M/U/S assembly:** net-form Lemma M paragraph and explicit $T_0$
-   assembly paragraph, modulo the cited Sakabe separation step only (all other
-   steps verified in [11] text, as in *Arithmetic Spectral Flats and
-   Effective Cube Exclusion*).
-3. **CR projections:** wire projection characterized modulo Lemma S;
-   maximally-realizable projection $=\{0\}$; $K_k(m)$ term-rank formula proved
-   (an earlier mincut formula was withdrawn via a counterexample).
-4. **σₖ programme:** omission-pattern + recursion proof of
-   $\sigma_k\ge2k/3$ (WP6k: triple equalities
-   $\sum_{e\subset S}x_e=2d_S$ by border-rank squeeze for $\langle2,2,2\rangle$;
-   Euclidean $\sum x\ge3$ by direction averaging); $\sigma_4\in[8/3,3]$ (an
-   earlier $\sigma_4=3$ claim via 1-factorization was withdrawn: permutation
-   maps leave 56/64 off-diagonal terms); WP7: every quantum point has
-   $\sum x=3$ (proved by uniform $K_4$ marginals — Route C closed for
-   quantum points; `notes/WP7_sigma4_exploratory.md`).
-5. **Border-degeneration impossibility:** simultaneous-relabeling averaging
-   (edge basis, all diagonal $S$), weighted averaging with per-edge product
-   measures $\mu_e$ (all edge-wise bases), LP certificates for uniform party
-   marginals in 200 random Clifford + 300 Clifford+T bases, group Fourier
-   bases, and 200 Givens-circuit bases (WP7, generic angles, supports
-   $<500$ to $4096$); size-7 edge-basis LP search negative (2560 affine subsets + 3000
-   random, margins $\approx0$).
-6. **Nonlinear code searches (all negative, documented):** $m=4,R=11$ annealing
-   best 2935 consistent (target 2048; linear 4096); $m=5,R=14$: 65536→60935;
-   mixed triple+pair: 65536→59229; WalkSAT/SAT-CEGIS/algebraic $\mathbb F_{16}$/
-   fiber-permutation all stuck. Free-code bound barriers recorded in
-   `notes/WP6l_free_code_bound.md` (entropy $3N/4$, moment-system feasibility,
-   rectangle classification, Sidorenko refuted by incumbent fibers).
-   WP7 incremental anneal (own init $16384\to3132$ in 3.3M steps) reconfirms
-   the plateau vs target 2048.
-7. **Paper:** 7 pp. draft with TikZ slice + square figures, net-form Lemma M
-   and $T_0$ assembly paragraphs, σ-recursion paragraph; recompiled clean
-   after full audit (WP6_general/site/slice fixes, superseded pointers,
-   README rewrite, Schanuel citation, unused bibitem removal; checker inlined
-   block verified identical to main file).
-8. **Formalized the arithmetic core in Lean** (slice/arc lemmas, net existence
-   skeleton `exists_N0_formula`, `exists_x_of_net`, σ bounds): split from the
-   original *Arithmetic Spectral Flats* Lean file into this folder's `Seer09_EuclideanPoints.lean` +
-   standalone checker. Kernel validation: all comparator kernels accept
-   (paranoid, lean4lean, nanoda, con-leche, con-ron, default); standard
-   axioms only.
-
-WP6 is General K-conjecture framwork(some calculation: I will open it later)
-WP7 is quantum θ-scaning to prove E^θ(K₄) ≡ 3 [proved]
-
-Open, explicitly: exact $\sigma_4$ in $[8/3,3]$ (WP7 exploratory: quantum
-family closed $=3$, Givens bases obstructed, anneal plateau); general $\sigma_k$ ratio gap
-($2k/3$ vs $k-1$); uniform party marginals for arbitrary basis supports;
-unconditional Lemma U/M1 (Sakabe minimax reproof).
-
 ## Files in this release
 
 - `tex/Seer09_Euclidean_Points_Over_C.tex` / `.pdf` — the paper (7 pp.)
-- `lean/Seer09_EuclideanPoints.lean` — Lean formalization (arithmetic/slice core)
-- `lean/Challenge.lean` — standalone checker
 - `notes/` — Details
 
 ## A.I. USE
@@ -126,7 +69,7 @@ unconditional Lemma U/M1 (Sakabe minimax reproof).
 - OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors*,
   preprint, 24 Nov 2026. (Source [E].)
 - Seer09, *Arithmetic Spectral Flats and Effective Cube Exclusion*, 2026. (Companion paper; Lemma U assembly adapted from there — shared explicit-$T_0$ template.)
-- Seer09, *Spectral Schanuel Inequality: A Price/Width Functional on Period Data*, 2026. (Companion paper; price/width (inradius vs average width) viewpoint parallel to Lemma M.)
+- Seer09, *Spectral Schanuel Inequality: A Price/Width Functional on Period Data*, 2026. (Companion paper; price/width (inradius vs average width) viewpoint      parallel to Lemma M.)
 - M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana, J. Zuiddam,
   arXiv:2411.15789. ([11]: §3 quantitative bounds; §§2/4 no degree bound in print.)
 - J. Alman, M. Li, A. Pratt — uniqueness of minimizers (edge equality), as cited in [E]/[11].

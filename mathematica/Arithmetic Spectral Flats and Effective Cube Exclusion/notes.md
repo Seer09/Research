@@ -1,4 +1,4 @@
-# Notes — Seer09, *Arithmetic Spectral Flats and Effective Cube Exclusion*
+# Notes — Arithmetic Spectral Flats and Effective Cube Exclusion
 
 ## What this paper is
 
@@ -46,67 +46,10 @@ the programme's later papers can build on exactly what is proved here;
 is a downstream consumer — its symmetrized-hull price is assessed by these
 flattening/cone methods, and its Lemma Q mirrors Lemma U here.
 
-## What we did to solve it
-
-1. **Read and related the two source papers** (86 pp. and 21 pp.): extracted
-   every theorem used downstream, built the structural dictionary.
-2. **Broke the programme into four milestones** and worked them in order, auditing each
-   twice (several real errors found and fixed along the way — e.g. a missing
-   $-EM^2$ in the tail identity, deficit nonnegativity in the averaging lemma,
-   an $O(B^3)$ (not $O(B^2)$) format count, and a residual-bound flaw in the
-   first Lemma 9.5 modulus, corrected to the $\tilde\Delta^4\eta^2$ term).
-3. **Proved the quantitative core:** quadrilateral stability (QL), deficit
-   propagation, move-graph averaging with GL-orbit uniformity (revised
-   $\le18$-edge algorithm after spotting a direct-edge flaw), tail estimate,
-   and the $\eta$ arithmetic.
-4. **Made the local flattening effective:** axis offsets $2\sqrt{M\varepsilon}$,
-   QL plane errors, residuals via the cube at side $\eta/8$, altimeter tail
-   $D^2/(2r)$ — assembled into $\varepsilon_M$ with $c_*=10^{-8}$.
-5. **Dyadic line + square:** finite-subsystem form of Thm 3.1(1) with closed-form
-   $e,L,c_j$; square-obstruction certificates proved equivalent to
-   $\Delta^{(2)}_p>0$ (hence vacuous over $\mathbb F_2$, where the square is
-   realizable), with terminating test cases.
-6. **REP/QSW:** proved REP$\Rightarrow$QSW with explicit $\log K$; proved REP
-   for paths directly (interval LP/flow integrality), extended to all tree/cycle
-   edge-cut subsystems by subtree-sum/circulation flows (directed TU, $t=1$;
-   `REP_tree_extension.md` + `REP_tree_check.py`); verified the two external
-   citations by fetching them — [9] (arXiv:1609.07476) is complete-graph
-   exponent bounds, *not* a bipartite characterization (general claim
-   withdrawn), and [11] (arXiv:2411.15789) proves polynomial characterizations
-   without exhibiting degrees (its §3 bounds are quantitative, §§2/4 are not).
-   General REP is thereby reduced to Lemma U (uniform tensor-to-matrix
-   separation), now instantiated in the paper with the explicit
-   $T_0(k,D,\eta)=kN_1+\binom{k}{2}\lceil\log D/\log(1+\eta)\rceil+1$
-   assembled from [11]'s verified §3 steps; the separation step
-   remains modulo Sakabe minimax (cited) — quantitative attempt
-   (DSW26 mirror-descent rates) reduces O1 to
-   Lemma Q (finite-iterate alignment + unitary-net Lipschitz + precision).
-7. **Mined §§9–15** into explicit parameter formulas and proved the §10
-   profile modulus by iteration ($1/u_{n+1}\ge1/u_n+1/16$).
-8. **Formalized the proved core in Lean** (Mathlib v4.36.0): QL in inner
-   product spaces, deficit propagation, tail bound, $\eta$ arithmetic, counts,
-   profile iteration, parameter choices. The checker file is standalone
-   (main file inlined, `import Mathlib` only) so it builds as a single
-   comparator module. Kernel validation: all comparator kernels accept;
-   axioms only `propext`/`Classical.choice`/`Quot.sound`.
-   (P7 lemmas formerly appended to this file — slice/square/vertex/
-   edge relations and Lemma M1 union-bound arithmetic — have since
-   been split into `lean/Seer09_EuclideanPoints.lean`
-   with its own standalone checker `Seer09_EuclideanPoints_Checker.lean`; the *Arithmetic Spectral Flats*
-   file and checker now contain the core only.) Post-split checker
-   re-validated by the comparator: all five kernels accept,
-   axioms only `propext`/`Classical.choice`/`Quot.sound`. its
-   checker likewise validates (all kernels accept, standard axioms only).
-
-Open, explicitly: Lemma U / general REP degree bound, general bipartite
-restriction beyond tree/cycle edge-cut cases, full §§11–15 formalization.
-
 ## Files in this release
 
 - `Seer09_Arithmetic_Spectral_Flats.tex` / `.pdf` — *Arithmetic Spectral Flats and Effective Cube Exclusion* (7 pp.)
-- `Seer09_ArithmeticSpectralFlats.lean` — Lean formalization of the proved core
-- `Seer09_ArithmeticSpectralFlats_Checker.lean` — standalone checker (inlined main file + `#check`s,
-  instantiations, `#print axioms`; rename to `Challenge.lean` for comparator)
+- `notes.md` simple explainer
 
 ## A.I. USE
 
