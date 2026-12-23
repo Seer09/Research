@@ -22,7 +22,7 @@ in diffferent REPOs with proper methods of duplications and depthness.
 
 ## List:
 
-**Mathematica:**
+## Mathematica :
 
 **1. Spectral Schanuel Inequality**
 
@@ -33,19 +33,19 @@ Article: https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequa
 **3. Euclidean Points over C**
 
 
-**Physica:**
+
+## Physica :
 
 **1. Antimatter is inaudible**
 
 
-**A.I.:**
+## A.I. :
+
 
 
 ##
-Let's have some fun learning about fragments of truth.
-
-Knowledge should always be free.
-
-Follow everywhere.
+Let's have some fun learning about fragments of truth.\\
+*Knowledge should always be free.*\\
+Follow everywhere.\\
 
 @Seer09
