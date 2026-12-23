@@ -20,7 +20,7 @@ provided yet will provide soon when I will go through and extend them myself.
 My own research(none to minimum just for some computation: A.I. use) will start coming soon too 
 in diffferent REPOs with proper methods of duplications and depthness.
 
-## List:
+# List:
 
 ## Mathematica :
 
@@ -44,8 +44,8 @@ Article: https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequa
 
 
 ##
-Let's have some fun learning about fragments of truth.\\
-*Knowledge should always be free.*\\
-Follow everywhere.\\
+Let's have some fun learning about fragments of truth.
 
-@Seer09
+*Knowledge should always be free.*
+
+Follow everywhere - @Seer09
