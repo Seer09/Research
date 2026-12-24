@@ -6,7 +6,8 @@ A focused, effective companion to two source preprints from the same 2026
 collection: *Euclidean geometry in the asymptotic spectrum of tensors*
 (prices for placed tensors; shared-label cost = mean width of the convex hull;
 spectral flats in every dimension) and *Schanuel's conjecture*
-($\operatorname{trdeg}_{\Q}\Q(z,e^z)\ge\rkQ z$). The sources do not cite each
+($\mathrm{trdeg}_{\mathbf{Q}}\mathbf{Q}(z,e^z) \ge \mathrm{rk}_{\mathbf{Q}} z$).
+The sources do not cite each
 other; the paper first maps their structural relation (dimension-forcing by
 extremal exclusion, synchronization, averaging), then I developed 
 **Arithmetic Spectral Flats and Effective Cube Exclusion** logic completed by A.I.:
@@ -57,6 +58,11 @@ flattening/cone methods, and its Lemma Q mirrors Lemma U here.
 - I am continuing to work on it myself — checking, correcting, and extending the arguments.
 - There can be errors, so understanding comes first: every claim should be verified before it is relied on.
 - Readers — human or AI — are welcome to understand it, correct it, upgrade it, or learn from it.
+
+## Lean Formalisation
+
+- They are in previous commits but kind of messy.
+- working on extending this paper and idea then I will upload everything together.
 
 ## Citations
 

@@ -15,7 +15,7 @@ square point (outside all Alman minimizer/maximizer sets tested), the wire
 projection $\mathcal Z_{CR}$ (characterized modulo Lemma S, itself modulo
 Sakabe + [10] Thm 3.29), the maximally-realizable projection
 $\mathcal Z^{max}_{CR}=\{0\}$, the term-rank formula
-$\mathrm{CR}_{1,2}(K_k(m))=2^{m_{12}+\min(\sum_{j\ge3}m_{1j},\sum_{j\ge3}m_{2j})}$,
+$CR_{1,2}(K_k(m)) = 2^{m_{12} + \min(\sum_{j \ge 3} m_{1j}, \sum_{j \ge 3} m_{2j})}$,
 and the σₖ programme: $\sigma_k\in[2k/3,k-1]$ for all $k\ge3$ (omission
 patterns + recursion), $\sigma_3=2$, $\sigma_4\in[8/3,3]$. Border degeneration
 $\Delta(8)\triangleright K_4(1)$ is proved impossible in edge and all edge-wise
