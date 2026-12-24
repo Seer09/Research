@@ -8,7 +8,7 @@ collection: *Euclidean geometry in the asymptotic spectrum of tensors*
 spectral flats in every dimension) and *Schanuel's conjecture* 
 
 $$
-`\mathrm{trdeg}_{\mathbb{Q}}\, \mathbb{Q}(z, e^{z}) \ge \mathrm{rk}_{\mathbb{Q}}\, z`
+\mathrm{trdeg}_{\mathbb{Q}}\, \mathbb{Q}(z, e^{z}) \ge \mathrm{rk}_{\mathbb{Q}}\, z
 $$ 
 
 The sources do not cite each other; the paper first maps their structural
