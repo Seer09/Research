@@ -6,26 +6,28 @@ A focused, effective companion to two source preprints from the same 2026
 collection: *Euclidean geometry in the asymptotic spectrum of tensors*
 (prices for placed tensors; shared-label cost = mean width of the convex hull;
 spectral flats in every dimension) and *Schanuel's conjecture*
-($\mathcal{trdeg}_{\Q}\Q(z,e^z)\ge\rkQ z$).
-The sources do not cite each
-other; the paper first maps their structural relation (dimension-forcing by
-extremal exclusion, synchronization, averaging), then I developed 
-**Arithmetic Spectral Flats and Effective Cube Exclusion** logic completed by A.I.:
-what happens when every non-effective step (compactness, ultralimits, "choose large enough")
-is replaced by an explicit formula in terms of the cube gap $\Delta$.
+($\operatorname{trdeg}_{\mathbb{Q}} \mathbb{Q}(z, e^{z}) \ge \operatorname{rk}_{\mathbb{Q}} z$).
+The sources do not cite each other; the paper first maps their structural
+relation (dimension-forcing by extremal exclusion, synchronization,
+averaging), then I developed
+**Arithmetic Spectral Flats and Effective Cube Exclusion** logic completed by
+A.I.: what happens when every non-effective step (compactness, ultralimits,
+"choose large enough") is replaced by an explicit formula in terms of the
+cube gap $\Delta$.
 
 Main results: a quantitative quadrilateral lemma in CAT(0) spaces
-($|AB^2-CD^2|\le6L\sqrt Q$); an effective Grassmannian estimate
-$\eta\ge2.06\times10^{-16}(\Delta^{(2)}_p)^2$ ($\ell=2$, $m=4$); a quantitative
-Lemma 9.5 modulus $\varepsilon_M$; explicit dyadic-line certificates
-($e=6$, $L=6144$, $c_j=24576,6,3072,48,3072,48$ at the base case); a
+($|AB^2 - CD^2| \le 6L\sqrt{Q}$); an effective Grassmannian estimate
+$\eta \ge 2.06 \times 10^{-16} \, \bigl(\Delta^{(2)}_p\bigr)^2$
+($\ell = 2$, $m = 4$); a quantitative Lemma 9.5 modulus $\varepsilon_M$;
+explicit dyadic-line certificates ($e = 6$, $L = 6144$,
+$c_j = 24576,\, 6,\, 3072,\, 48,\, 3072,\, 48$ at the base case); a
 finite-obstruction characterization for the square; a reduction of effective
 spectral comparison (QSW) to a cone-representation bound (REP), proved for
 path, tree and cycle graph tensors (edge-cut subsystems) and reduced in
-general to one named lemma (Lemma U); and a
-proof-mined parameter bound $\Phi(\Delta^{-1},k,\pi,A)$ for §§9–15 of the
-source programme, including a quantitative $r^*=0$ modulus
-($u_n\le16/(n+16)$). Conditional inputs are flagged throughout.
+general to one named lemma (Lemma U); and a proof-mined parameter bound
+$\Phi(\Delta^{-1}, k, \pi, A)$ for §§9–15 of the source programme, including
+a quantitative $r^* = 0$ modulus ($u_n \le \frac{16}{n+16}$). Conditional
+inputs are flagged throughout.
 
 ## Why this idea is interesting
 

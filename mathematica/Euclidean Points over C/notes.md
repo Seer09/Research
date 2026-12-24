@@ -2,50 +2,51 @@
 
 ## What this paper is
 
-A companion to *Euclidean geometry in the asymptotic spectrum of tensors*
-(source [E], OpenAI) and to
-*Arithmetic Spectral Flats and Effective Cube Exclusion* (companion paper,
-root `notes.md`): which finite tensor configurations are realizable by Euclidean
-spectral points over ℂ, and what are the extremal exponents σₖ for graph
-tensors? The triangle case is completely classified by the outer polytope
-$\mathcal P=\{0\le u_{ij}\le1,\ \text{triangle inequalities},\ 2\le\sum u\le\log_2 7\}$,
-with the Euclidean/support slice exactly the bottom face $\sum u=2$. Edge
-equality is pinned by Alman–Li–Pratt uniqueness. The paper then treats the
-square point (outside all Alman minimizer/maximizer sets tested), the wire
-projection $\mathcal Z_{CR}$ (characterized modulo Lemma S, itself modulo
-Sakabe + [10] Thm 3.29), the maximally-realizable projection
-$\mathcal Z^{max}_{CR}=\{0\}$, the term-rank formula
-$\mathcal{CR}_{1,2}(\mathcal{K}_k(m))=2^{m_{12}+\min(\sum_{j\ge3}m_{1j},\sum_{j\ge3}m_{2j})}$,
-and the σₖ programme: $\sigma_k\in[2k/3,k-1]$ for all $k\ge3$ (omission
-patterns + recursion), $\sigma_3=2$, $\sigma_4\in[8/3,3]$. Border degeneration
-$\Delta(8)\triangleright K_4(1)$ is proved impossible in edge and all edge-wise
-bases, and tested impossible across Clifford (200), group-Fourier
-($\mathbb Z_8$, $\mathbb Z_4\times\mathbb Z_2$, …) and Clifford+T (300) bases,
-all of which admit uniform party marginals, plus 200 Givens-circuit bases
-(generic angles, WP7). Nonlinear $\Delta_S$ code searches
-(annealing/WalkSAT/SAT-CEGIS/$\mathbb F_{16}$) consistently fail to beat the
-linear $2/3$ ratio. Conditional inputs (Sakabe minimax, [11] separation) are
-flagged throughout; the full $\mathrm{Sym}^d$ spanning stays open at
-$\omega$-strength.
+A companion to *Euclidean geometry in the asymptotic spectrum of tensors* (source [E], OpenAI) and to *Arithmetic Spectral Flats and Effective Cube Exclusion* (companion paper, root `notes.md`): which finite tensor configurations are realizable by Euclidean spectral points over $\mathbb{C}$, and what are the extremal exponents $\sigma_k$ for graph tensors?
+
+The triangle case is completely classified by the outer polytope
+
+$$
+P = \lbrace u : 0 \le u_{ij} \le 1,\ \text{triangle inequalities},\ 2 \le \textstyle\sum u \le \log_2 7 \rbrace,
+$$
+
+with the Euclidean/support slice exactly the bottom face $\sum u = 2$. Edge equality is pinned by Alman–Li–Pratt uniqueness.
+
+The paper then treats:
+
+- the square point (outside all Alman minimizer/maximizer sets tested);
+- the wire projection $\mathcal{Z}_{CR}$ (characterized modulo Lemma S, itself modulo Sakabe + [10] Thm 3.29);
+- the maximally-realizable projection $\mathcal{Z}^{\max}_{CR} = \lbrace 0 \rbrace$;
+- the term-rank formula
+
+$$
+\mathcal{CR}_{1,2}\bigl(\mathcal{K}_k(m)\bigr) = 2^{\,m_{12} + \min\left(\sum_{j \ge 3} m_{1j},\ \sum_{j \ge 3} m_{2j}\right)};
+$$
+
+- the $\sigma_k$ programme: $\sigma_k \in [2k/3,\ k-1]$ for all $k \ge 3$ (omission patterns + recursion), $\sigma_3 = 2$, and $\sigma_4 \in [8/3,\ 3]$.
+
+Border degeneration $\Delta(8) \unrhd K_4(1)$ is proved impossible in edge and all edge-wise bases, and tested impossible across Clifford (200), group-Fourier ($\mathbb{Z}_8$, $\mathbb{Z}_4 \times \mathbb{Z}_2$, …) and Clifford+T (300) bases, all of which admit uniform party marginals, plus 200 Givens-circuit bases (generic angles, WP7). Nonlinear $\Delta_S$ code searches (annealing / WalkSAT / SAT-CEGIS / $\mathbb{F}_{16}$) consistently fail to beat the linear $2/3$ ratio.
+
+Conditional inputs (Sakabe minimax, [11] separation) are flagged throughout; the full $\mathrm{Sym}^d$ spanning stays open at $\omega$-strength.
 
 ## Why this idea is interesting
 
 Three parties are completely classified — Euclidean points are exactly the bottom
-face $\sum u=2$ of the outer polytope — so the triangle case is a finished
+face $\sum u = 2$ of the outer polytope — so the triangle case is a finished
 classification, not a bound. The interest is in what breaks next: on four parties
 the square Euclidean point provably lies *outside* the support region
-($E_4\not\subseteq S_4$), so Euclidean and support functionals, identical on
+($E_4 \not\subseteq S_4$), so Euclidean and support functionals, identical on
 triangles and edges, genuinely diverge — the first place the two notions of
-"geometric spectral point" part ways. The σₖ programme compresses the remaining
-unknown into one interval per $k$ ($\sigma_4\in[8/3,3]$), with both ends now
+"geometric spectral point" part ways. The $\sigma_k$ programme compresses the remaining
+unknown into one interval per $k$ ($\sigma_4 \in [8/3,\, 3]$), with both ends now
 understood structurally: the lower end is the pattern-LP optimum (saturated by a
 symmetric candidate no known spectral point realizes) and the upper end is blocked
-for quantum points *exactly* ($\sum x=3$ for all θ, WP7), for Euclidean points by
+for quantum points *exactly* ($\sum x = 3$ for all $\theta$, WP7), for Euclidean points by
 direction averaging, and for border degenerations by a uniform-marginals
 obstruction that has survived every basis family tested (edge, edge-wise,
-Clifford, Fourier, Givens). Resolving σ₄ either way — a nonlinear code beating
-$2/3$, an exotic spectral point below 3, or a classification of sparse bases —
-would settle a concrete question about the shape of the spectrum at $k=4$.
+Clifford, Fourier, Givens). Resolving $\sigma_4$ either way — a nonlinear code beating
+$2/3$, an exotic spectral point below $3$, or a classification of sparse bases —
+would settle a concrete question about the shape of the spectrum at $k = 4$.
 *Arithmetic Spectral Flats and Effective Cube Exclusion* supplies the
 effective Lemma U/$T_0$ template reused here (tree/cycle edge-cut REP
 included), and *Spectral Schanuel Inequality: A Price/Width Functional
