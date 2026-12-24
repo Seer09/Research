@@ -6,7 +6,7 @@ A focused, effective companion to two source preprints from the same 2026
 collection: *Euclidean geometry in the asymptotic spectrum of tensors*
 (prices for placed tensors; shared-label cost = mean width of the convex hull;
 spectral flats in every dimension) and *Schanuel's conjecture*
-($\mathrm{trdeg}_{\mathbf{Q}}\mathbf{Q}(z,e^z) \ge \mathrm{rk}_{\mathbf{Q}} z$).
+($\mathcal{trdeg}_{\Q}\Q(z,e^z)\ge\rkQ z$).
 The sources do not cite each
 other; the paper first maps their structural relation (dimension-forcing by
 extremal exclusion, synchronization, averaging), then I developed 
