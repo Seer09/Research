@@ -39,9 +39,6 @@ Article: https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequa
 **1. Antimatter is inaudible**
 
 
-## A.I. :
-
-
 
 ##
 Let's have some fun learning about fragments of truth.
