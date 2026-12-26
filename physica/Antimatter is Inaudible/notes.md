@@ -1,7 +1,7 @@
 # Notes - Antimatter is inaudible â€” antimatter as phase-flipped copies
 
 # Idea :
-Antimatter = phase-flipped copies â€” same $|k|$, opposite phase.
+Antimatter = phase-flipped copies : same $|k|$, opposite phase.
 Intensities can't hear the sign; only eigenfunctions can.
 
 ## What we think
@@ -16,7 +16,7 @@ claim (operators, vacuum, CPT) without further work.
 
 ## Files in this release
 
-- `Antimatter is inaudible.pdf` â€” paper (6pp, compiled clean)
+- `Antimatter is inaudible.pdf` paper (6pp, compiled clean)
 - `tex\Antimatter is inaudible.tex`
 - `notes.md` simple explainer
 
