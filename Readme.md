@@ -1,48 +1,50 @@
-## README:
+# Research
 
-This Repo is for testing Opensource A.I. models on some basic intuition,
-some interesting questions, some interpretive reasoning and logic
-used on proven materials or **OpenAI** & **Anthropic papers**.
+> Testing open-source AI models on basic intuition, interesting questions, and
+> interpretive reasoning and logic — applied to established material and to
+> papers from **OpenAI**, **Anthropic**, **DeepMind**, or any other frontier AI lab.
 
-A.I. in use are mostly **Muse ember v1.1** & **Deepseek V4.1 flash 1214**
-all these work can be incorrect but there can always be some learning there
-and thats the ultimate motive for this testing.
+## About
 
-Eventually our understanding will be better. Feel free to try it youself.
+This repository records experiments with open-source AI models: how they handle
+intuition, reasoning, and logic, and where that reasoning holds up or breaks down.
 
-I havent used astra 6.3 or any other closed sourced models for anything...
-Questions, ideas and even some initial steps are mine
-rest are done by Open Source A.I.
+The models in use are primarily **Muse Ember v1.1** and **DeepSeek V4.1 Flash 1214**.
 
-In some papers there are some computations and lean formulation too which I havent
-provided yet will provide soon when I will go through and extend them myself.
+Any of this work may be incorrect — but there is learning in it either way, and
+that is the ultimate motive for these tests. Our understanding improves by
+trying. Feel free to try it yourself.
 
-My own research(none to minimum just for some computation: A.I. use) will start coming soon too 
-in diffferent REPOs with proper methods of duplications and depthness.
+## Method and Provenance
 
-# List:
+- The questions, ideas, and initial steps are my own; the rest is done by
+  open-source AI.
+- I have not used any SOTA models from Anthropic, OpenAI, Google, or any other
+  frontier AI lab for any of this.
+- Some papers already contain computations and Lean formalisations that I have
+  not included yet. I will add them once I have gone through and extended them
+  myself.
+- My own research — currently none to minimal, limited to some computation with
+  AI assistance — will begin appearing soon in separate repositories, with
+  proper methods and rigour.
 
-## Mathematica :
+## Index
 
-**1. Spectral Schanuel Inequality**
+### Mathematica
 
-Article: https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequality
+1. **Spectral Schanuel Inequality**
+   — [Article](https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequality)
+2. **Arithmetic Spectral Flats and Effective Cube Exclusion**
+3. **Euclidean Points over C**
 
-**2. Arithmetic Spectral Flats and Effective Cube Exclusion**
+### Physica
 
-**3. Euclidean Points over C**
+1. **Antimatter is inaudible**
 
+---
 
-
-## Physica :
-
-**1. Antimatter is inaudible**
-
-
-
-##
 Let's have some fun learning about fragments of truth.
 
 *Knowledge should always be free.*
 
-Follow everywhere - @Seer09
+Follow everywhere — **@Seer09**
