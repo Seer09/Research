@@ -41,6 +41,10 @@ trying. Feel free to try it yourself.
 
 1. **Antimatter is inaudible**
 
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
+
 ---
 
 Let's have some fun learning about fragments of truth.
