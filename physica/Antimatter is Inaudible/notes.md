@@ -1,4 +1,4 @@
-# Notes - Antimatter is inaudible â€” antimatter as phase-flipped copies
+# Notes - Antimatter is inaudible: antimatter as phase-flipped copies
 
 # Idea :
 Antimatter = phase-flipped copies : same $|k|$, opposite phase.
@@ -9,14 +9,14 @@ Workable as a sharp toy: particle/antiparticle modes $e^{\pm2\pi ikx}$
 share $|k|$, dispersion and intensity, and differ exactly in the phase
 data that intensities/ranks/prices quotient out. Charge becomes winding
 number, pair annihilation becomes interference, and zitterbewegung is
-the dynamical signature. Classical-field/Fourier toy only â€” no QFT
+the dynamical signature. Classical-field/Fourier toy only no QFT
 claim (operators, vacuum, CPT) without further work.
 
 **Other papers will be released soon... anything related to computation will take some time.**
 
 ## Files in this release
 
-- `Antimatter is inaudible.pdf` paper (6pp, compiled clean)
+  -[Antimatter is inaudible.pdf](https://github.com/Seer09/Research/blob/main/physica/Antimatter%20is%20Inaudible/Antimatter%20is%20Inaudible.pdf) paper (6pp, compiled clean)
 - `tex\Antimatter is inaudible.tex`
 - `notes.md` simple explainer
 
