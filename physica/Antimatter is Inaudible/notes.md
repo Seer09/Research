@@ -16,9 +16,9 @@ claim (operators, vacuum, CPT) without further work.
 
 ## Files in this release
 
-  -[Antimatter is inaudible.pdf](https://github.com/Seer09/Research/blob/main/physica/Antimatter%20is%20Inaudible/Antimatter%20is%20Inaudible.pdf) paper (6pp, compiled clean)
-- `tex\Antimatter is inaudible.tex`
-- `notes.md` simple explainer
+- [Antimatter is inaudible.pdf](https://github.com/Seer09/Research/blob/main/physica/Antimatter%20is%20Inaudible/Antimatter%20is%20Inaudible.pdf) paper (6pp,compiled clean)
+- [tex\Antimatter is inaudible.tex](https://github.com/Seer09/Research/blob/main/physica/Antimatter%20is%20Inaudible/tex/Antimatter%20is%20Inaudible.tex)
+- [notes.md](https://github.com/Seer09/Research/blob/main/physica/Antimatter%20is%20Inaudible/notes.md)
 
 ## A.I. USE
 
