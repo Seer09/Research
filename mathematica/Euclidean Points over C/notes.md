@@ -55,8 +55,8 @@ minimax.
 
 ## Files in this release
 
-- `tex/Seer09_Euclidean_Points_Over_C.tex` / `.pdf` — the paper (7 pp.)
-- `notes/` — Details
+- [tex/Euclidean_Points_Over_C.tex](https://github.com/Seer09/Research/blob/main/mathematica/Euclidean%20Points%20over%20C/tex/Euclidean%20Points%20Over%20C.tex) / [.pdf](https://github.com/Seer09/Research/blob/main/mathematica/Euclidean%20Points%20over%20C/Euclidean%20Points%20Over%20C.pdf) — the paper (7 pp.)
+- [notes](https://github.com/Seer09/Research/blob/main/mathematica/Euclidean%20Points%20over%20C/notes.md)
 
 ## A.I. USE
 
