@@ -54,8 +54,8 @@ flattening/cone methods, and its Lemma Q mirrors Lemma U here.
 
 ## Files in this release
 
-- `Seer09_Arithmetic_Spectral_Flats.tex` / `.pdf` — *Arithmetic Spectral Flats and Effective Cube Exclusion* (7 pp.)
-- `notes.md` simple explainer
+- [Arithmetic_Spectral_Flats.tex](https://github.com/Seer09/Research/blob/main/mathematica/Arithmetic%20Spectral%20Flats%20and%20Effective%20Cube%20Exclusion/tex/Arithmetic%20Spectral%20Flats.tex) / [.pdf](https://github.com/Seer09/Research/blob/main/mathematica/Arithmetic%20Spectral%20Flats%20and%20Effective%20Cube%20Exclusion/Arithmetic%20Spectral%20Flats.pdf) — *Arithmetic Spectral Flats and Effective Cube Exclusion* (7 pp.)
+- [notes.md](https://github.com/Seer09/Research/blob/main/mathematica/Arithmetic%20Spectral%20Flats%20and%20Effective%20Cube%20Exclusion/notes.md)
 
 ## A.I. USE
 
