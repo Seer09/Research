@@ -32,7 +32,7 @@ trying. Feel free to try it yourself.
 
 ### Mathematica
 
-1. **Spectral Schanuel Inequality**
+1. **Spectral Inequality for Period Translates**
    — [Article](https://seer09.github.io/nimble-files/articles/spectral-schanuel-inequality)
 2. **Arithmetic Spectral Flats and Effective Cube Exclusion**
 3. **Euclidean Points over C**
