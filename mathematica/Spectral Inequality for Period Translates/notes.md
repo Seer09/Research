@@ -42,8 +42,8 @@ not convex geometry (AF refuted).
 
 ## Files in this release
 
-- `tex/Spectral Schanuel Inequality.tex` / `.pdf` — the paper (9 pp.)
-- `notes` — Details
+- [tex/Spectral Schanuel Inequality.tex](https://github.com/Seer09/Research/blob/main/mathematica/Spectral%20Inequality%20for%20Period%20Translates/tex/Spectral%20Inequality%20for%20Period%20Translates.tex) / [.pdf](https://github.com/Seer09/Research/blob/main/mathematica/Spectral%20Inequality%20for%20Period%20Translates/Spectral%20Inequality%20for%20Period%20Translates.pdf) — the paper (9 pp.)
+- [notes](https://github.com/Seer09/Research/blob/main/mathematica/Spectral%20Inequality%20for%20Period%20Translates/notes.md)
 
 ## A.I. USE
 
