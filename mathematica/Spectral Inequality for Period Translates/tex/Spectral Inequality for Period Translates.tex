@@ -1,0 +1,673 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Spectral Inequality for Period Translates: Frame Bounds, Evaluation--Interpolation, and the Functional Analogue},pdfauthor={Seer09}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\rkQ}{\operatorname{rk}_{\Q}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Qd}{Q_d}
+
+\title{\bfseries Spectral Inequality for Period Translates:\\
+Frame Bounds, Evaluation--Interpolation, and the Functional Analogue}
+\author{Seer09}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a spectral inequality for period translates in the
+direction that can be used. For height-finite sets $S_{k,d}$ in the
+quotient dual $Q_d^*=(A_d/I_d(H))^*$ with frame operator
+$F_{k,d}=\sum_{v\in S_{k,d}}vv^*$ and symmetrized inradius
+$\rho_{k,d}$,
+$\rho_{k,d}^2\ge\lambda_{\min}(F_{k,d})/N_{k,d}$ (no isotropy
+needed), with $q$-generator form $\rho_{k,d}\ge k^{-o(1)}$ at fixed
+$d$ under Hypothesis H($d$) (Thm.~\ref{thm:qgen}; unconditional in
+degree 1 given the orbit estimate), Remez form
+$\max_{v\in S}|v(p)|\ge\rho\|p\|$ for unit-coefficient polynomials,
+and reverse width comparison only in trace form
+$\rho\ge1/\sqrt{\kappa D}$ under polynomial isotropy (measured;
+subpower isotropy fails in model orbits at $d\ge2$).
+Quotient spanning in degree $2d$ is equivalent to
+$\mathrm{Sym}^d$ multiplication restricting to $\langle N\rangle$
+(evaluation--interpolation bridge), with conditioning controlled
+by $\rho_{2d}$; width does not track tested spectral proxies
+(negative evidence). Height--covolume bounds are unconditional in
+degree $1$ given the orbit estimate as stated in [S] (2$\times$2
+Cramer discharge), and per fixed $d$ in general, with joint
+$(k,d)$ accounting. The functional (Ax-jet) analogue is proved
+modulo cited functional spanning, with Vandermonde-explicit
+constants. Only the spanning step of [S] is restated; orbit
+estimates and the fixed-line test remain separate inputs.
+\end{abstract}
+
+\section{Introduction}
+Schanuel's inequality
+$\trdeg_{\Q}\Q(z,e^z)\ge\rkQ z$ is proved in [S] via (i) spanning of
+Galois translates in every degree, (ii) arithmetic orbit/index
+estimates at finite height, and (iii) a fixed-line test excluding
+rational relations. This paper isolates (i) spectrally. It does not
+assert that width proves spanning, nor that spanning alone is
+Schanuel; \S10 records which parts are proved, conditional, or refuted.
+
+For finite $S=\{v_j\}\subset\R^D$ spanning, $F=\sum v_jv_j^*$ and
+$\frac1N\sum_j\langle u,v_j\rangle^2=u^*Fu/N\ge\lambda_{\min}(F)/N$
+for unit $u$, whence $\rho(S)^2\ge\lambda_{\min}(F)/N$ for
+$\rho(S)=\min_{|u|=1}\max_j|\langle u,v_j\rangle|$. The reverse
+direction ($W$ controlled by $\rho$) is false without isotropy
+(thin hulls, \S4); with polynomial isotropy
+$\kappa(F/N)\le K^{C_d}$ (measured in model orbits) the clean consequence is
+$\rho\ge1/\sqrt{\kappa D}$ (trace bound, \S3), with $W\le C_D$
+trivially for unit-normalized translates.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Form & Statement & Verdict\\
+\midrule
+C1 unsymmetrized average & $W>0\iff$ spanning & False (\S4)\\
+C2 symmetrized inradius & $\rho>0\iff$ quotient spanning & Proved (\S3)\\
+C3 argument-site width & $W\ge F(\rkQ)$ & False (\S4)\\
+C4 AF propagation in $d$ & propagates spanning & False (\S4)\\
+C5 frame lower bound & $\rho^2\ge\lambda_{\min}/N$ & Proved (\S3)\\
+C6 width = spectral value & tracks flattening/entropy & Negative evidence (\S7)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Roadmap: \S2 fixes closure/quotient/finite sets from [S] text;
+\S3 proves frame bounds with saturation audit; \S4 compresses the
+counterexamples; \S5 derives height--covolume (degree-1 discharge);
+\S6 proves the evaluation--interpolation bridge; \S7 reports the
+negative evidence; \S8 tabulates model-orbit numerics (dense, sparse
+packet, conjugate packet); \S9 proves the jet analogue modulo cited
+functional spanning; \S10 states source status and five open problems.
+Every quantitative claim is labelled proved / conditional / measured.
+
+\section{Period translates: closure, quotient, finite sets}
+\subsection{Group, closure, quotient}
+Let $\mathcal{M}=\{(a,b)\}$ be the affine group acting on the Tate
+line ([S] \S\S3.1--3.2; \cite{Bertolin,BakkerT}). $A_d$ = polynomials
+of degree $\le d$ in $(a,b)$ over $\Q$; $\rho(g)p(u)=p(g^{-1}u)$;
+$e_0$ = evaluation at $(1,0)$; $A_d\cong\Sym^dA_1$ by homogenization
+([S] \S3.3). Translates $v_g=e_0\rho(g)$ evaluate at $g^{-1}$ and are
+characters: $v_g(pq)=v_g(p)v_g(q)$ by the $[a,b]$-formulas
+($a\mapsto a/c'$, $b_i\mapsto(b_i-h_i')/c'$ under $g^{-1}$).
+
+Let $\Gamma$ be the arithmetic Galois image on the common fixed
+spreading ([S] \S4.2), with Zariski closure
+$H=\{(a,b)\in\mathcal{M}:\lambda b=r_\lambda(a-1)\ \forall\lambda\in L\}$
+([S] Lemma~3.1; $L$ torsion lattice, $r_\lambda=\lambda\ell/\theta$).
+In general $H\subsetneq\mathcal{M}$; $H=\mathcal{M}$ iff no nontrivial
+torsion monomial (algebraic-endpoint case, [S] Prop.~3.2, where the
+fixed-line test of [OpenAI19] Cor.~7.2 is applied after inverse
+comparison $u\mapsto cu$).
+
+Define $I_d=\{p\in A_d:p|_H=0\}$, $\Qd=A_d/I_d$,
+$\dim\Qd=\binom{d+\dim H}{\dim H}$ ([S] \S4.2). Derivation: $H$ is the
+dense open $a\ne0$ in its plane (affine-linear equations
+$\lambda b=r_\lambda(a-1)$, $\lambda\in L$ basis-independent in $b$,
+$a$ free); polynomials on $\mathcal{M}$ restricted to $H$ are
+polynomials in affine coordinates $(a,b)$ modulo those linear
+relations, whose degree-$\le d$ piece has dimension
+$\binom{d+h}{h}$, $h=\dim H$ (stars-bars: monomials of degree $\le d$
+in $h$ affine coordinates). Translates lie in $\Qd^*$: every
+$e_0\rho(g)$, $g\in\Gamma$, annihilates $I_d$ by density (vanishing
+polynomials of $\Gamma$ = vanishing on its closure $H$), and the
+orbit spans $\Qd^\vee\otimes\Q_2$ (annihilator $I_d\otimes\Q_2$, [S]
+\S4.2). Without the quotient, $\lambda b-r_\lambda(a-1)\in I_1$ for
+$\lambda\in L\setminus\{0\}$ annihilates every translate, so
+full-space spanning fails whenever $H\ne\mathcal{M}$ --- hence
+Conjecture~\ref{conj:osi} lives in $\Qd^*$. Homogenization:
+$A_d\cong\Sym^dA_1$ via the basis element $1$ ([S] \S3.3); in
+coordinates $A_1=\Q(1)\oplus B^\vee$ (separate Tate line plus
+equal-boundary path tuples), so $\dim A_d=\binom{d+s+1}{s+1}$ before
+quotienting --- the two counts coincide iff $H=\mathcal{M}$
+($h=s+1$).
+
+\subsection{Finite height-truncated sets}
+Fix height scale $k\ge1$ ([S] \S4). The orbit estimate
+([OpenAI19] Thm~6.1 as used in [S] \S4.1) applied to $A_d^\vee$ with
+$e_0$ (entries $0/1$) gives, for large $k$, elements
+$g_1,\dots,g_{q_d}\in\Gamma$ whose translates generate a
+$\mathbb{Z}_2$-submodule of index $I_{k,d}\le k^{o(1)}$ in the
+saturated dyadic dual lattice, with rational basis of subpower
+height ($H_{k,d}=o(\log k)$; numerators and denominators bounded).
+Set
+$S_{k,d}=\{e_1,\dots,e_{q_d}\}\cup\{\Gamma\text{-translates of }e_0
+\text{ of height }\le k\}$,
+finite by truncation; $N_{k,d}=|S_{k,d}|$ after $\Qd$-projection.
+(Packet masses $1/\delta$ of [S] \S4.1 refine this truncation;
+open problem keeps literal packets open, \S10.)
+
+Real form: $V_{k,d}=\Qd^*\otimes\R$ with lattice-normalized monomial
+inner product from the saturated basis. Positivity of all predicates
+below is norm-independent (finite-dimensional equivalence); values
+depend on the metric, and Hodge polarizations are pointwise
+equivalent at fixed $(k,d)$ with no uniform-in-$k$ comparison claimed.
+
+\subsection{Width normalization}
+([E] \S5.2) For convex $K\subset\R^D$,
+$W(K)=\sqrt{2\pi}\,\mathbb{E}s_K(G)=\int_{S^{D-1}}s_K\,d\sigma_D$,
+$\sigma_D$ rotation-invariant with segment $\mapsto$ length,
+$\sigma_D(S^{D-1})=C_D=2\sqrt\pi\,\Gamma(\frac{D+1}2)/\Gamma(\frac D2)
+=W(B^D)\ge2$; $W(\text{singleton})=0$; Minkowski subadditivity.
+On a Euclidean flat the price of a $q$-valued shared label on $V$ is
+$(\log_2q)W(V)$ ([E] Thm~5.3). Abstract placement makes
+``price $=W$'' tautological; canonical realization via presented
+systems of [OpenAI19] is open.
+
+\section{Frame operator, inradius, width: derivation}
+For finite spanning $S=\{v_j\}\subset\R^D$:
+$F(S)=\sum_jv_jv_j^*$, $\rho(S)=\min_{|u|=1}\max_j|\langle u,v_j\rangle|$,
+$h(u)=\max_j|\langle u,v_j\rangle|$,
+$W(S_{\mathrm{sym}})=\int h\,d\sigma_D$.
+
+\begin{proposition}[Frame bounds]\label{prop:frame}
+(i) $\rho(S)>0\iff S$ spans $\R^D$; for $S_{k,d}$: $\iff$ height-$k$
+translates span $Q_d^*$.
+(ii) $\rho(S)^2\ge\lambda_{\min}(F(S))/N$.
+(iii) $W(S_{\mathrm{sym}})\ge C_D\rho(S)$.
+(iv) Unit-normalized $v_j$: $\mathrm{Tr}\,F=N$ forces
+$\lambda_{\max}(F/N)\ge1/D$; hence
+$C_D\rho(S)\le W(S_{\mathrm{sym}})\le C_D$ (trivially,
+$S_{\mathrm{sym}}$ in the unit ball) and, when
+$\kappa(F/N)\le\kappa$, $\rho(S)\ge1/\sqrt{\kappa D}$
+(isotropy implies inradius, with $D$ not $N$).
+\end{proposition}
+\begin{proof}
+(i) $\rho(S)=\min_{|u|=1}h(u)$ by definition (maximum over finite $S$
+of $|\langle u,\cdot\rangle|$, symmetrized). If $S$ does not span,
+a unit $u$ in the annihilator gives $h(u)=0$; conversely
+$h(u)=0$ for some unit $u$ (compact sphere, $h$ continuous) gives
+an annihilator. (ii) For unit $u$,
+$h(u)^2=\max_j\langle u,v_j\rangle^2\ge\frac1N\sum_j\langle u,v_j\rangle^2
+=u^*F(S)u/N\ge\lambda_{\min}/N$; minimize over $u$.
+(iii) Integrate $h\ge\rho$ against $\sigma_D$ (total mass $C_D$);
+upper bound trivial since $h\le1$ for unit vectors.
+(iv) $\mathrm{Tr}\,F=\sum\|v_j\|^2=N$, so
+$\lambda_{\max}(F/N)\ge1/D$ and
+$\lambda_{\min}(F/N)\ge\lambda_{\max}(F/N)/\kappa\ge1/(\kappa D)$;
+by (ii), $\rho(S)^2\ge\lambda_{\min}(F)/N=\lambda_{\min}(F/N)
+\ge1/(\kappa D)$. Sharpness/thin-hull failure is \S4.
+\end{proof}
+
+\emph{Remez/Gaussian reformulation.} $\rho(S)=\min_{\|p\|=1}\|p\|_S$
+where $\|p\|_S=\max_g|p(g^{-1})|$ is the sup-norm of polynomial $p$
+(coefficients $u$) on the orbit: $\rho$ is the norming-set
+(Remez-type) constant of $S$ for $Q_d$. Dually
+$W(S_{\mathrm{sym}})=\sqrt{2\pi}\,\mathbb{E}_G\|p_G\|_S$ for a standard
+Gaussian random polynomial $p_G$ ([E] normalization): $W$ is the
+average-case norming constant, $\rho$ the worst case.
+Sudakov/Dudley bounds for Gaussian processes on polynomial classes
+therefore apply to $W$ vs $\rho$ comparisons directly; we use only
+the elementary average$\ge$minimum and trace bounds above, and
+record the dictionary so the price has an intrinsic function-analytic
+meaning independent of tensor placements.
+
+\emph{Saturation and loss.} (a) Orthonormal basis $\{\pm e_i\}$
+($N=2D$): $F=2I_D$, $\lambda_{\min}/N=1/D$, $\rho=1/\sqrt D$:
+(ii) is equality ($h(u)=\max_i|u_i|$ minimized at
+$u=(\pm1/\sqrt D,\dots)$); $\kappa=1$ makes (iv) sharp up to the
+$C_D$ vs $\sqrt N$ normalization. (b) $N$ copies of $e_1$ (span
+$\R^1$): $\rho=h=1$, (ii) equality ($\lambda_{\min}/N=1$), but (iv)
+loses $\sqrt N$ --- the loss is the price of worst-case control,
+polynomially absorbed at fixed $d$ (heights subpower). (c) Thin hull
+$\{\pm e_1,\pm\epsilon e_2\}$: $F=\mathrm{diag}(2,2\epsilon^2)$,
+$\lambda_{\min}/N=\epsilon^2$, $\rho=\epsilon$: (ii) equality;
+$W\to W(\text{segment})=2$ as $\epsilon\to0$ while $\rho\to0$ ---
+trace bound $\rho\ge1/\sqrt{\kappa D}=\epsilon/\sqrt2$ is consistent
+($\kappa=\epsilon^{-2}$), while $W\le C_D$ trivially.
+Numerics (\S8) lie between (a) and (c): $W/\rho\le32$ full-rank.
+
+\begin{conjecture}[Operator Spectral Inequality, quotient form]\label{conj:osi}
+In $V_{k,d}$: (i) $\rho_{k,d}>0$ for large $k$ (spanning step of [S]);
+(ii) quantitative: fixed-$d$ form is now Theorem~\ref{thm:qgen}
+($\rho_{k,d}\ge k^{-o(1)}$ under H($d$); unconditional in degree 1);
+conjectural remainder is growing-$d$ joint form
+$\log\rho_{k,d}\ge-O(q_d\log k)$ ($q_d=\binom{d+h}{h}$), beating
+$\exp(-k^\gamma)$ in [S]'s regime
+($d$ fixed before $k\to\infty$); $d$-uniform orbit $o(1)$'s flagged;
+(iii) polynomial isotropy $\kappa(F_{k,d}/N_{k,d})\le k^{C_d}$
+(measured in model orbits; subpower fails in model at $d\ge2$).
+No equivalence with Schanuel beyond [S] = (i)+(ii)+fixed-line test.
+\end{conjecture}
+
+\section{Why naive forms fail}
+\emph{C3 scaling.} Sites $\{0,z_1,z_2\}$, $W=\mathrm{perimeter}/2$:
+$(1,2)$: $\rkQ1$, $W2.000$; $(1,\sqrt2)$: $\rkQ2$, $W1.414$;
+$(1,i)/100$: $\rkQ2$, $W0.017$. Rank is scale-invariant, width
+homogeneous; no $W\ge F(\rkQ)$.
+\emph{C1 affine vs linear.} Triangle $(1,0,0),(0,1,0),(1,1,0)$ in
+$\R^3$: $W=1.707>0$, annihilator $e_3$ (abstract $H\ne\mathcal{M}$
+hyperplane). $d=0$: $\{1\}$ has $W=0$ unsymmetrized, $W_{\mathrm{sym}}=2$,
+$\rho_0=1$. Symmetrization is essential: minimum unsymmetrized width
+also vanishes for affine-hyperplane orbits spanning linearly.
+\emph{C4 AF.} $W(K)\propto V(K,B,\dots,B)$; log-concavity is
+fixed-ambient. $\{\pm e_1,\pm e_2\}$ spans degree 1, ranks $2/3$,
+$2/4$ in degrees 2,3 ($\rho_2=\rho_3=0$ punctured); propagation is
+Zariski density in $H$, not convex geometry.
+\emph{Thin hulls.} $\{\pm e_1,\pm\epsilon e_2\}$: $\rho=\epsilon$,
+$W\to2$; no $W\le C\rho$ without isotropy (motivates (iv)'s $\kappa$).
+\emph{Tree comparison.} Equal four-star (arms $1/2$, leaves pairwise
+$1$): origin-inradius $1/2$ (arm length). Unit square (side $1$):
+inradius $\sqrt2/2$, $W=2$ ([E] normalization). Inradius detects
+branching vs flat interior point; a single width number need not.
+No CAT(0) width theorem is claimed.
+
+\section{Height--covolume template; degree-1 discharge}
+Saturated coordinates ($S_{k,d}\subset\Z^q$, covolume $1$):
+maximal minors $m_J\in\Z$; index $I_{k,d}$ divides each $m_J$
+(Smith normal form; gcd of maximal minors $=$ index). Cauchy--Binet:
+$\det F=\sum_Jm_J^2\ge I_{k,d}^2$ (some $m_J\ne0$ once spanning;
+Cauchy--Binet for $F=AA^\top$, $A$ the $q\times N$ translate matrix).
+$\lambda_{\max}(F)\le NM^2$ ($M=\max\|v\|$), so
+$\lambda_{\min}(F)\ge\det F/\lambda_{\max}^{q-1}$ (eigenvalue product)
+and by Prop.~frame(ii)
+\[
+\rho_{k,d}^2\ge\frac{I_{k,d}^2}{N_{k,d}^{q}M_{k,d}^{2(q-1)}} .
+\]
+$M_{k,d}\le\exp(O_d(H^{(0)}_{k,d}))$ (chart heights) is gap \textbf{G1}.
+
+\begin{theorem}[$q$-generator bound under H($d$)]\label{thm:qgen}
+Assume Hypothesis H($d$): the $q_d$ orbit-estimate generators
+$e_1,\dots,e_{q_d}$ have chart entries of height
+$\le\exp(O_d(H^{(0)}_{k,d}))$ with $H^{(0)}_{k,d}=o(\log k)$, and
+index $I_{k,d}\le k^{o(1)}$. Let $S^0_{k,d}=\{e_1,\dots,e_{q_d}\}$
+($N=q_d$). Then
+$\rho(S^0_{k,d})^2\ge I_{k,d}^2/(q_d^{q_d}M_{k,d}^{2(q_d-1)})$, and since
+$\rho$ is monotone under adding points,
+$\rho_{k,d}\ge\rho(S^0_{k,d})$. At fixed $d$ this is
+$\rho_{k,d}\ge k^{-o(1)}$ (determinant/index terms subpower, $q_d$
+fixed). Degree $1$: H($1$) holds by the degree-1 discharge below, hence unconditional given
+the stated orbit estimate.
+\end{theorem}
+\begin{proof}
+Apply Cauchy--Binet display to $S^0_{k,d}$ ($N=q_d$): $\det F\ge I^2$,
+$\lambda_{\max}\le q_dM^2$, Prop.~frame(ii) with $N=q_d$ gives the
+display. Monotonicity: $S^0\subset S_{k,d}$ implies
+$\mathrm{conv}(S^0_{\mathrm{sym}})\subset\mathrm{conv}(S_{k,d,\mathrm{sym}})$,
+hence $\rho_{k,d}\ge\rho(S^0)$. Fixed $d$: $q_d$ constant,
+$\log$ RHS $=2\log I-\frac{q_d}{2}\log q_d-(q_d-1)O_d(H^{(0)})=-o(\log k)$.
+\end{proof}
+
+\textbf{Degree 1 (discharged).} $I_1\cong L\otimes\Q$ via
+$\lambda\mapsto\lambda b-r_\lambda(a-1)$ ([S] \S4.2). Orbit-estimate
+entries for $e_0$ are $0/1$; lattice basis entries have
+$|n_{ij}|\le k^{o(1)}$; kernel basis entries are $2\times2$ minors,
+hence subpower numerators/denominators; $b$-coefficients give
+$\lambda$, constants give $r_\lambda$, both subpower height ---
+exactly [S]'s sentence. Template in degree 1 is therefore
+unconditional given the orbit estimate as stated there.
+Higher $d$: $q_d\times q_d$ minors, per fixed $d$; $d$-uniformity
+open (companion data: joint exponent $-O(q_d\log k)$; strong $k^{-o(1)}$ needs
+$q_d$ bounded, i.e.\ fixed $d$; growing-$d$ still beats
+$\exp(-k^\gamma)$ in [S]'s regime).
+
+\emph{Exponent computation (generator form).} For $S^0_{k,d}$
+($N=q_d$): $\log\rho\ge\log I-\frac q2\log q_d-(q-1)\log M$ with
+$\log I=o(\log k)$, $\log M=O_d(H^{(0)})=o(\log k)$ at fixed $d$,
+hence $\rho\ge k^{-o(1)}$ at fixed $d$ (Thm.~\ref{thm:qgen}).
+For the full truncation set the weaker $-O(q_d\log k)$ joint bound
+applies; the generator form is strictly stronger and is the
+one used below. Growing-$d$ joint form: $\log\rho\ge-O(q_d\log k)$
+(companion notes) unless $d$-uniform orbit $o(1)$'s are assumed. The bound
+$\det F/\lambda_{\max}^{q-1}$ discards all but the largest minor;
+using the full Cauchy--Binet sum with entry-height bounds per minor
+improves constants by at most $\binom{N}{q}^{1/2}$-type factors
+(subpower at fixed $d$) --- recorded so the loss is explicit, not hidden.
+
+\textbf{Degree-1 consequence (corrected scope).} The preceding display
+bounds the \emph{orbit} inradius $\rho_{k,1}$ in terms of orbit
+height/index data. It does \emph{not} by itself lower-bound
+$|P(z,e^z)|$ for arbitrary degree-1 $P$: Dirichlet approximation
+produces height-$\le k$ forms with $|P|\lesssim k^{-2}$ for any fixed
+$z$, so any effective linear-independence measure must input
+approximation-vs-gap exactly as in [S] \S4.1 (gap $\exp(-k^\gamma)$ is
+[S]'s) plus the fixed-line test. We claim no bound for specific
+values (e.g.\ $e+\pi$) and no strengthening of [S]'s vanishing step;
+the new content is the generator-form inradius bound
+(Thm.~\ref{thm:qgen}) and its $O(1/\rho)$ conditioning corollary.
+
+\section{Evaluation--interpolation bridge}
+\begin{theorem}[evaluation--interpolation bridge]\label{thm:bridge}
+For finite $S$ of translates, TFAE: (i) $S$ spans $Q_{2d}^*$;
+(ii) evaluation $E_{2d}(S)$ injective on $Q_{2d}$;
+(iii) multiplication $M_d:Q_d\otimes Q_d\to Q_{2d}$ restricts to
+$\langle N\rangle$, $N=|S|$ (character-based restrictions).
+Conditioning via $\rho_{2d},\lambda_{\min}(F_{2d})$ with two-sided
+certificate $\sqrt{\lambda_{\min}/N}\le\rho\le\sqrt{\lambda_{\min}}$
+and interpolation weights $O(1/\rho)$ (\S3). Even powers see only
+$\{\pm v\}$.
+\end{theorem}
+\begin{proof}
+Characters $v_g(pq)=v_g(p)v_g(q)$. (ii)$\iff$(i) is
+Prop.~frame(i) at $2d$. (ii)$\Rightarrow$(iii): let $E=E_{2d}(S)$ ($N\times q_{2d}$).
+Injectivity gives a left inverse $L$, $LE=I$ (Cramer entries:
+ratios of maximal minors, heights as in \S5). Multiplication
+$M_d(u,v)(\mathrm{ev}_g)=u(g^{-1})v(g^{-1})$ factors as
+$u\otimes v\mapsto(u(g^{-1})v(g^{-1}))_g\mapsto M_d(u,v)$ via $L$
+coefficientwise --- a restriction of $\langle N\rangle$ (Toom--Cook).
+(iii)$\Rightarrow$(ii) for character restrictions: correctness on
+all products forces injectivity. Homogenization ($\le d$ vs $=d$):
+products of degree $\le d$ land in degree $\le2d$; constant direction
+changes $N$ by at most $1$, absorbed in $N=|S|$.
+Converse boundary: one-variable optimality is evaluation form
+(Winograd); several variables admit non-evaluation optima, so the
+converse is stated for character restrictions only.
+$F(M_d)\le N$ for every spectral point $F$ is the trivial shadow.
+\end{proof}
+Conditioning detail (corrected): for evaluation matrix $E$ with rows
+$v_g$, $\sigma_{\min}(E)^2=\lambda_{\min}(E^*E)$ and
+$\rho\le\sigma_{\min}(E)\le\sqrt N\rho$ (since
+$\max_j\langle u,v_j\rangle^2\le\sum_j\langle u,v_j\rangle^2
+\le N\max_j\langle u,v_j\rangle^2$, minimized over unit $u$).
+Hence left-inverse (interpolation) weights are $O(1/\rho)$ --- not
+$O(\rho^{-q})$ --- and
+$\sqrt{\lambda_{\min}/N}\le\rho\le\sqrt{\lambda_{\min}}$ is a
+computable two-sided certificate. Clearing denominators costs height
+$\le\exp(O_d(H_{k,d}))$ as in \S5.
+Numerics: $E_2$ rank $10/10$; $E_4$ $35/35$ at $K{=}3$
+(independent grids); dependent subgrid $6/10$ in full coordinates,
+$6/6$ in quotient degree-2 model --- the quotient is load-bearing.
+
+\section{Spectral candidates vs width (negative evidence)}
+$T_S^{(m)}=\sum_g v_g^{\otimes2m}$ ($m=1,2$, unit-normalized):
+conciseness (full flattening ranks) holds exactly in spanning cases
+computed (ranks $4$ independent; $3$ dependent full-coords, $\rho=0$
+--- quotient needed). Beyond that threshold values do not track
+width: marginal entropies of $T_S^{(1)}$ are $0.55,0.97,0.29$ bits vs
+$W_1$ $3.97,3.44,3.76$ (independent, dependent, random); spectral-norm
+logs $11.28,6.08,11.65$ likewise non-monotone. At $m=2$ the same
+picture holds (entropies $0.84,1.02,0.53$ bits; ranks $4$ spanning
+vs $3$ dependent): conciseness is a threshold detector, not a width
+proxy. Hence flattening \emph{values}, marginal entropies, and
+spectral norms are negative evidence (three families, tested proxies
+only --- not spectral points of [E]) against an intrinsic width-price
+identity; a proof of no-go would need a scaling/additivity
+incompatibility argument (width Minkowski-linearity vs direct-sum
+additivity), not pursued here. $F(M_d)\le N$
+remains true and useless for pricing $W$.
+
+\section{Finite computations (model orbits)}
+Unit-normalized rational grids ($H=\mathcal{M}$; $s=1,2$; $K\le8$):
+$\rho_{K,d}$ nondecreasing to positive limits on full-rank columns
+(constant in $s{=}1$; rank-deficient truncations have $\rho=0$),
+$\rho/\sqrt{\lambda_{\min}/N}\in[1.5,1.8]$ at largest heights,
+$W/\rho\le32$ full-rank (max $31.84$ at $s{=}2,K{=}4,d{=}3$);
+covolume proxy $\det(F/N)^{1/2}$ decreases slowly
+($s{=}2,d{=}3$: $1.4\times10^{-7}\to4.9\times10^{-8}$, $K=2\to4$).
+Isotropy: $\kappa(F/N)$ grows polynomially in $K$ (log-log
+slopes $0.24$--$0.64$; $d{=}1$: $\kappa\to3.6$ saturating;
+$d{=}3$: $\kappa\to84$) --- polynomial, not subpower, isotropy at
+$d\ge2$ in the model. Sparse packet and quadratic-conjugate grids
+saturate identically (companion data: $s{=}2,d{=}3$ packet $\rho$ $0.1466$
+at $K{=}2$ vs dense $0.1438$ at $K{=}4$; $s{=}1$ identical to
+$10^{-3}$). Model orbits only; literal $\Gamma$-packets with packet
+masses $1/\delta$ ([S] \S4 return estimates) remain open:
+truncation sets here are rational/conjugate grids in $\mathcal{M}$,
+not conjugacy packets on covers. $z=(\log2,\log3)$ is the $s{=}2$
+algebraic case ($H=\mathcal{M}$ after $\theta$-independence);
+no transcendental-endpoint claim.
+
+
+\begin{center}\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+$s$ & $K$ & $d$ & $\rho$ (unit) & $\sqrt{\lambda_{\min}/N}$ & $\kappa$\\
+\midrule
+1 & 8 & 1 & 0.707 & 0.467 & 3.6\\
+1 & 8 & 2 & 0.344 & 0.207 & 18.0\\
+1 & 8 & 3 & 0.150 & 0.094 & 84.3\\
+2 & 4 & 1 & 0.706 & 0.441 & 3.2\\
+2 & 4 & 2 & 0.338 & 0.187 & 17.0\\
+2 & 4 & 3 & 0.144 & 0.088 & 68.7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Table 1 (model orbits, largest heights): $\rho$ saturates
+positive; $\kappa$ grows polynomially (slopes $0.24$--$0.64$).
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Family & $W_1$ & entropy $T_S^{(1)}$ (bits) & $\log_2\|T_S^{(1)}\|^2$\\
+\midrule
+independent $s{=}2$ & 3.97 & 0.55 & 11.28\\
+dependent ($h_2{=}2h_1$, full coords) & 3.44 & 0.97 & 6.08\\
+random $s{=}2$ & 3.76 & 0.29 & 11.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+Table 2 (candidate experiment): no monotone width$\leftrightarrow$spectral-proxy
+relationship; flattening ranks are full ($4$) exactly in spanning cases.
+
+
+\begin{center}\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+$s$ & $K$ & $d$ & dim & rank & $\rho$ & $\sqrt{\lambda_{\min}/N}$ / $W$\\
+\midrule
+1 & 2 & 1 & 2 & 2 & 0.707 & 0.529 / 2.98\\
+1 & 2 & 2 & 3 & 3 & 0.344 & 0.273 / 3.24\\
+1 & 2 & 3 & 4 & 4 & 0.146 & 0.127 / 3.34\\
+1 & 4 & 3 & 4 & 4 & 0.146 & 0.111 / 3.38\\
+1 & 8 & 1 & 2 & 2 & 0.707 & 0.467 / 2.99\\
+1 & 8 & 2 & 3 & 3 & 0.344 & 0.207 / 3.27\\
+1 & 8 & 3 & 4 & 4 & 0.150 & 0.094 / 3.39\\
+2 & 2 & 1 & 3 & 3 & 0.702 & 0.474 / 3.77\\
+2 & 2 & 2 & 6 & 6 & 0.335 & 0.222 / 4.28\\
+2 & 2 & 3 & 10 & 10 & 0.142 & 0.099 / 4.49\\
+2 & 4 & 1 & 3 & 3 & 0.706 & 0.441 / 3.79\\
+2 & 4 & 2 & 6 & 6 & 0.338 & 0.187 / 4.33\\
+2 & 4 & 3 & 10 & 10 & 0.144 & 0.088 / 4.58\\
+\bottomrule
+\end{tabular}
+\end{center}
+Table 3 (dense model orbits, unit-normalized): on full-rank rows
+$\rho$ is constant ($s{=}1$) or increasing to positive limits ($s{=}2$);
+$\sqrt{\lambda_{\min}/N}$ decreases slowly (frame lower bound is weaker
+than $\rho$ by factor $1.5$--$1.8$); rank-deficient truncations
+($s{=}1,K{=}1,d{=}3$; $s{=}2,K{=}1,d{=}3$) have $\rho=0$ and are excluded
+from all ratio claims. $\kappa$ values are in Table~1.
+
+\emph{Worked degree-1 example.} $s=1$, $d=1$: $A_1$ has basis
+$\{1,a,b\}$; translates $v_g=(1,1/c,-h/c)$ normalized. At $K=8$
+($N=1305$): $\rho=0.7071=1/\sqrt2$ (attained at $45^\circ$ in the
+$(u_1,u_2)$-plane: $\max_g|\langle u,\hat v_g\rangle|$ minimized when
+components balance; grid contains $c=1,h=0$ giving $(1,1,0)/\sqrt2$),
+$\lambda_{\min}/N=0.2180$, $\kappa=3.59$ (Table~1). The $2\times2$
+Cramer discharge is explicit here: kernel vectors of $I_1$ have entries
+ratios of minors $\det\bigl(\begin{smallmatrix}1&1/c\\1&1/c'\end{smallmatrix}\bigr)
+=(c'-c)/(cc')$ and $\det\bigl(\begin{smallmatrix}1&-h/c\\1&-h'/c'\end{smallmatrix}\bigr)
+=(h'c-hc')/(cc')$ with $c=p/q$, $h=r/s$ of height $\le K$:
+numerators/denominators are integers $\le2K^2$ in absolute value
+before reduction, i.e.\ subpower in $k$ when $K=k^{o(1)}$ --- the mechanism with constants visible.
+
+
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Packet family & $s$ & $K$ & $d$ & $\rho$ / $\sqrt{\lambda_{\min}/N}$\\
+\midrule
+rational height grid & 1 & 8 & 3 & 0.150 / 0.094\\
+rational height grid & 2 & 4 & 3 & 0.144 / 0.088\\
+quadratic-conjugate packet & 1 & 3 & 3 & 0.150 / 0.090\\
+quadratic-conjugate packet & 2 & 2 & 3 & 0.147 / 0.080\\
+\bottomrule
+\end{tabular}
+\end{center}
+Table 4 (packet variants): sparse height-truncated and
+quadratic-conjugate packets saturate to the same $\rho$ limits as
+dense grids within $10^{-3}$; $\sqrt{\lambda_{\min}/N}$ decreases
+slowly in all families. Literal $\Gamma$-conjugacy packets with
+packet masses $1/\delta$ ([S] \S4) remain open.
+
+
+\emph{$q$-generator experiment (integer coordinates).} In saturated
+integer coordinates, volume-greedy bases of $q_d$ generators capture most of
+full-set $\rho$: $s{=}1$ generator $\rho$ equals full $\rho$ exactly
+($d{=}1$: $2\to9\to25$ for $K=2,4,6$); $s{=}2$ captures $65$--$85\%$
+($d{=}2,K{=}3$: $12.61$ vs $14.87$), with
+$\rho/\sqrt{\lambda_{\min}/N}\in[1.0,1.6]$ on generator sets ---
+confirming Thm.~\ref{thm:qgen}'s mechanism (generators suffice; two-sided
+certificate not lossy there). Raw integer-coordinate $\rho$ grows
+polynomially in $K$ (denominators cleared): the quantitative content is
+the ratio/certificate, not absolute growth; no $k^{-o(1)}$ claim is made
+from numerics. Unit-normalized tables above and integer-coordinate
+experiments here are labelled by normalization throughout.
+
+\section{Functional analogue (proved modulo cited spanning)}
+Cumulative jets $V_{\nu,d}$ of $A_d$ along $a=e^{ct}$,
+$b_j=h_je^{ct}$, modulo scaling relations $(ec)^j$ (generic $c$).
+\begin{theorem}[Jet frame bound]\label{thm:jet}
+$\rho_{\nu,d}>0$,
+$\lambda_{\min}(F_{\nu,d})/N_{\nu,d}\ge c(\nu,d)>0$ via Vandermonde
+products $(\min_c w_c)\prod|e_kc_k-e_jc_j|^2/\prod(\nu!)^2$ with
+explicit weights $w_c$ from the $h$-grid (bounded below for fixed grid),
+$\kappa\lesssim(\max|ec|)^{2\nu(\nu+1)}/\prod|e_kc_k-e_jc_j|^2$ times
+block factors; count
+matches Ax $\mathrm{trdeg}\ge\rkQ+1$ ($+1$ = $\theta$, $\rho_0=1$).
+\end{theorem}
+\begin{proof}
+(1) Truncated characters in $\Q[[t]]/(t^{\nu+1})$.
+(2) Ax jet spanning (\cite{Ax}; functional periods \cite{BakkerT});
+$\nu=0$ ordinary evaluation. (3) Cauchy--Binet/Vandermonde per
+monomial-degree block: for fixed $(e,\beta)$ the jet Gram matrix is
+$G_e=\sum_c w_c\,\mathbf{v}(ec)\mathbf{v}(ec)^*$,
+$\mathbf{v}(x)=(x^\nu/\nu!)_{\nu\le\nu_{\max}}$, $w_c>0$ from the
+$h$-grid. $\det G_e=\sum_{|J|=\nu_{\max}+1}(\det V_J)^2\prod_{c\in J}w_c
+\ge(\min_c w_c)^{\nu_{\max}+1}\prod_{j<k}|e_kc_k-e_jc_j|^2/(\prod\nu!)^2$
+for any choice of distinct nodes (Vandermonde; weights explicit:
+$w_c$ are $h$-grid multiplicities, $\min w_c$ stated for the fixed
+grid); $\lambda_{\max}(G_e)\le(\max|ec|)^{2\nu_{\max}}\sum w_c$ gives
+$\kappa\lesssim(\max|ec|)^{2\nu(\nu+1)}/\prod|{\rm differences}|^2$ up
+to $h$-factors (node separations enter — the ratio bound alone is
+false for clustered nodes). Blocks $(e,\beta)$ are
+independent (distinct monomial degrees/supports), so the full frame
+inherits the bound. Prop.~frame converts $\lambda_{\min}$ to $\rho$.
+Finite-$c$ numerics are rank-deficient artifacts (scalar multiples),
+not evidence (companion notes).
+\emph{Remez-gap corollary.} For $p\in Q_d$ with coefficient vector
+$u$ ($\|u\|=1$ in saturated metric),
+$\max_{v\in S_{k,d}}|v(p)|\ge\rho_{k,d}$ by definition of $\rho$ as
+minimum sup-norm ($\S3$ remark). If moreover $p$ has integral
+coefficients in the saturated basis ($\|u\|\ge1$), some translate
+satisfies $|p(g^{-1})|\ge\rho_{k,d}$: no nonzero integral polynomial
+is simultaneously $<\rho$ at all height-$k$ translates. With
+Thm.~\ref{thm:qgen}, $\rho_{k,d}\ge k^{-o(1)}$ at fixed $d$ under
+H($d$). \emph{Compatibility with [S] \S4.1 (checked):} [S]'s gap is
+pointwise on the fine sheet ($|p|\ge\exp(-k^\gamma)$ or $0$ at sheet
+points), while the corollary needs smallness at orbit points
+simultaneously to force vanishing. Transport of sheet points to
+orbit points at matching precision is exactly [S]'s approximation
+step ($\sup_S\|p-x\|=o(e^{-Ck})$); whether it yields simultaneous
+smallness at $S^0_{k,d}$ points beating $k^{-o(1)}$ is not established
+here and is stated as Open Problem~6 below. If established, $\rho$
+replaces $\exp(-k^\gamma)$ in that step; as matters stand the
+corollary is a clean orbit-side gap statement, limitation explicit.
+
+\emph{Worked Vandermonde computation.} Degrees $e\in\{1,2\}$, scalings
+$c\in\{0.7,1.0,1.3,1.6,2.0\}$, jet orders $\nu\le3$: distinct nodes
+$ec\in\{0.7,1.0,1.3,1.4,1.6,2.0,2.6,3.2,4.0\}$ give Vandermonde
+determinant $0.0015$ at $M=4$ and Gram $\lambda_{\min}=0.014$
+($\sqrt{\ }=0.118$), scaling with the Vandermonde product as claimed;
+with $e\in\{1,2,3\}$, $M=3$: $\det V=0.0225$, $\lambda_{\min}=0.144$.
+Rank grows exactly as $(\nu+1)\times$order-$0$ rank in finite-$c$
+grids, confirming the artifact diagnosis (companion notes).
+\emph{Block computation.} Jet rows split by monomial degree $e$ and
+$h$-monomial $\beta$: entries $(ec)^\nu h^\beta/\nu!$; distinct nodes
+$ec$ give Vandermonde Gram determinant $\prod_{j<k}|ec_k-ec_j|^2$
+times $\prod(\nu!)^{-2}$ and $h$-block factors bounded by the fixed
+$h$-grid. Finite-$c$ truncations with $<\nu+1$ distinct scalings are
+rank-deficient (scalar multiples) and excluded.
+\end{proof}
+No arithmetic claim; arithmetic statement is Conjecture~\ref{conj:osi}.
+
+\section{Source status; open problems}
+[S] (OpenAI Math Release, 11 Dec 2026) reports a proof via exponential
+differential independence. Reported Lean verification (Sutherland,
+19 Dec 2026): Schanuel matching Formal Conjectures plus eight related
+challenges pass external-kernel checks; whole-collection
+\verb|lean4lean| replay passes; single-process Lean replay
+inconclusive (OOM) (\cite{Sutherland}). Cited as reported, not
+re-verified here. [OpenAI19] is a repository preprint (not arXiv as
+consulted); Thm~6.1 used only as quoted in [S] \S4, G1 flagged.
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{G1 $d$-uniformity:} orbit-entry heights uniformly in $d$
+(degree 1 done; per-fixed-$d$ general).
+\item \textbf{Isotropy:} polynomial $\kappa\le k^{C_d}$ for literal
+$\Gamma$-orbits (model orbits; subpower false in model at $d\ge2$).
+\item \textbf{Real-form uniformity} (lattice vs Hodge, $k,d\to\infty$).
+\item \textbf{Canonical price realization} (abstract $=$ presented;
+heights $\leftrightarrow$ formats).
+\item \textbf{Literal packets:} $\Gamma$-conjugacy packet masses
+($1/\delta$, [S] \S4) replacing model grids.
+\item \textbf{Orbit-max amplification:} does [S]'s sheet approximation
+yield simultaneous smallness at $S^0_{k,d}$ points beating
+$k^{-o(1)}$ (so $\rho$ replaces $\exp(-k^\gamma)$)? Checked obstruction
+in \S9 remark; open.
+\end{enumerate}
+Lean formalization deferred (skeletons only).
+
+\appendix
+\section{Companion data}
+Computational claims in \S\S6--8 are reproducible from the companion
+repository accompanying this preprint (scripts and JSON outputs:
+frame grids W18, candidate experiment W19, packets W20/W23,
+isotropy W25, $q$-generator W26; jet Vandermonde checks W21).
+Model orbits are rational/conjugate grids in $\mathcal{M}$ as
+labelled in \S8, not literal $\Gamma$-conjugacy packets (O5).
+Working notes W19--W26 document derivations and discarded artifacts
+(finite-$c$ jet rank deficiency, unnormalized-grid dominance).
+
+\begin{thebibliography}{9}
+\footnotesize
+\setlength{\itemsep}{-4pt}
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
+\bibitem{SchanuelS} OpenAI, \emph{Schanuel's conjecture}, OpenAI
+Math Release preprint, 11 Dec 2026 ([S]: Thm~1.1, \S3.3,
+Lemma~3.1, Prop.~3.2, \S4.1--4.2; verification \cite{Sutherland}).
+\bibitem{Euclid} OpenAI, \emph{Euclidean geometry in the asymptotic
+spectrum of tensors}, 2026 ([E]: \S5.2, Thm~5.3).
+\bibitem{OpenAI19} OpenAI, \emph{Monodromy and algebraic
+relations among periods}, OpenAI Math Release preprint, 2026
+(repository preprint; Thm~6.1 as cited in [S]).
+\bibitem{Sutherland} A.~V.~Sutherland, \emph{Verification files
+for Lean proofs of Schanuel's conjecture}, MIT, 19 Dec 2026.
+\url{https://math.mit.edu/~drew/schanuel/}
+\bibitem{BakkerT} Bakker, Tsimerman, \emph{Functional
+transcendence of periods and the geometric Andr\'e--Grothendieck
+period conjecture}, Forum Math.\ Sigma \textbf{13} (2025) e97.
+\bibitem{Bertolin} Bertolin, \emph{P\'eriodes de 1-motifs et
+transcendance}, J.\ Number Theory \textbf{97} (2002) 204--221.
+\bibitem{Ax} Ax, \emph{On Schanuel's conjectures}, Ann.\ of
+Math.\ (2) \textbf{93} (1971), 252--268.
+\end{thebibliography}
+
+\end{document}

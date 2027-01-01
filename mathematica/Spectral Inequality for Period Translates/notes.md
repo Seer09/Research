@@ -1,13 +1,19 @@
-# Notes — Spectral Schanuel Inequality: A Price/Width Functional on Period Data
+# Notes — Spectral Inequality for Period Translates: Frame Bounds, Evaluation–Interpolation, and the Functional Analogue
 
 ## What this paper is
 
-It put a price/width functional on period data $(z,e^z)$ — Galois translates
-$v_g$ in $(\mathrm{Sym}^d)^*$ in every degree $d$ [S §3 mechanism], symmetrized
-hull $S_{\mathrm{sym}}=\{\pm v_g\}$, origin-inradius $\rho_d$, price
-$\mathcal P_d=W(S_{\mathrm{sym}})$ via [E] Thm 5.3 placement in a Euclidean flat —
-and restate Schanuel's inequality $\mathrm{trdeg}_\mathbb{Q}\ge\mathrm{rk}_\mathbb{Q}$
-as a mean-width/CAT(0) inequality. Sources: [S] *Schanuel's conjecture*
+height-finite sets $S_{k,d}$ in the quotient dual
+$Q_d^*$ ($Q_d=A_d/I_d(H)$), frame operator $F_{k,d}=\sum vv^*$, inradius
+$\rho_{k,d}$ — prove $\rho_{k,d}^2\ge\lambda_{\min}(F_{k,d})/N_{k,d}$ and
+two-sided certificate $\sqrt{\lambda_{\min}/N}\le\rho\le\sqrt{\lambda_{\min}}$
+(weights $O(1/\rho)$); $q$-generator theorem under Hypothesis H($d$)
+(fixed-$d$ $\rho\ge k^{-o(1)}$; degree 1 unconditional given orbit estimate);
+evaluation–interpolation bridge (spanning ⟺ Sym$^d$ multiplication restricts to
+$\langle N\rangle$); Gate-2 negative evidence; jet theorem (proved modulo cited
+Ax spanning, corrected $\kappa$ with node separations + explicit weights);
+Remez-gap corollary with [S] §4.1 compatibility openly unresolved (OP6).
+Only the spanning step of [S] is restated; no CAT(0) width theorem and no
+equivalence with Schanuel is claimed. Sources: [S] *Schanuel's conjecture*
 (Thm 1.1; spanning in every degree; orbit estimates §4) and [E] §5.2 mean width
 ($W(K)=\sqrt{2\pi}\,\mathbb{E}s_K(G)=\int s_K\,d\sigma_D$,
 $\sigma_D(S^{D-1})=C_D=2\sqrt\pi\,\Gamma((D+1)/2)/\Gamma(D/2)\ge2$) with Thm 5.3
@@ -36,8 +42,8 @@ not convex geometry (AF refuted).
 
 ## Files in this release
 
-- `tex/Seer09_Spectral_Schanuel_Inequality.tex` / `.pdf` — the paper (5 pp.)
-- `notes/` — Details
+- `tex/Spectral Schanuel Inequality.tex` / `.pdf` — the paper (9 pp.)
+- `notes` — Details
 
 ## A.I. USE
 
@@ -57,5 +63,6 @@ not convex geometry (AF refuted).
   André–Grothendieck period conjecture*, Forum Math. Sigma 13 (2025) e97.
 - Bertolin, *Périodes de 1-motifs et transcendance*, J. Number Theory 97 (2002).
 - Ax, *On Schanuel's conjectures*, Ann. of Math. (2) 93 (1971), 252–268.
+- Lean 4.36.0 / Mathlib; comparator kernels: default/paranoid, lean4lean, nanoda, con-leche, con-ron (all accept).
 
-*Seer09, December 2026.*
+*Seer09, January 2027.*
